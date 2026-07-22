@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل الدخول</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#050816;
+  --bg2:#0b1220;
+  --bg3:#0f172a;
+  --glass:rgba(255,255,255,0.06);
+  --stroke:rgba(255,255,255,0.08);
+  --primary:#7c3aed;
+  --accent:#06b6d4;
+  --text:#e5e7eb;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Cairo',sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(-45deg,#050816,#0b1220,#0f172a,#111827);
+  background-size:400% 400%;
+  animation:bg 10s ease infinite;
+  color:var(--text);
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* ===== CARD ===== */
+.card{
+  width:350px;
+  padding:30px;
+  border-radius:20px;
+  background:var(--glass);
+  border:1px solid var(--stroke);
+  backdrop-filter:blur(20px);
+  text-align:center;
+  animation:fade .5s ease;
+  box-shadow:0 0 40px rgba(124,58,237,0.15);
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h2{
+  margin-bottom:20px;
+  background:linear-gradient(45deg,var(--primary),var(--accent));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+/* INPUT */
+input{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  background:rgba(255,255,255,0.05);
+  color:white;
+  margin-bottom:15px;
+  text-align:center;
+}
+
+input:focus{
+  outline:none;
+  box-shadow:0 0 15px rgba(6,182,212,0.2);
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  color:white;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  transition:.3s;
+}
+
+button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 25px rgba(124,58,237,0.3);
+}
+
+/* MESSAGE */
+.msg{
+  margin-top:15px;
+  font-size:14px;
+}
+
+.success{color:#22c55e;}
+.error{color:#ef4444;}
+nav{
+  width: 100%;
+}
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.75);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  backdrop-filter:blur(10px);
+}
+
+.hidden{
+  display:none;
+}
+
+.box{
+  background:#111827;
+  padding:25px;
+  border-radius:16px;
+  text-align:center;
+  color:white;
+  width:280px;
+  box-shadow:0 0 30px rgba(124,58,237,0.3);
+  animation:pop .3s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0.8); opacity:0;}
+  to{transform:scale(1); opacity:1;}
+}
+
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.75);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  backdrop-filter:blur(10px);
+}
+
+.hidden{
+  display:none;
+}
+
+.popup-box{
+  width:300px;
+  background:#111827;
+  color:white;
+  padding:25px;
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 0 30px rgba(124,58,237,0.4);
+  animation:pop .3s ease;
+}
+
+#popupIcon{
+  font-size:40px;
+  margin-bottom:10px;
+}
+
+#popupTitle{
+  font-size:18px;
+  margin-bottom:5px;
+}
+
+#popupMsg{
+  font-size:14px;
+  opacity:.8;
+  margin-bottom:15px;
+}
+
+#popupBtn{
+  padding:10px 18px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#7c3aed,#06b6d4);
+  color:white;
+  font-weight:600;
+}
+
+@keyframes pop{
+  from{transform:scale(0.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+.hero-icon{
+  font-size:42px;
+  margin-bottom:10px;
+  animation:floatIcon 2.5s ease-in-out infinite;
+  filter:drop-shadow(0 0 15px rgba(124,58,237,0.4));
+}
+
+@keyframes floatIcon{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+
+/* تحسين بسيط لحركة الكارت عند الدخول */
+.card{
+  animation:cardEnter 0.7s ease;
+}
+
+@keyframes cardEnter{
+  from{
+    opacity:0;
+    transform:scale(0.9) translateY(20px);
+    filter:blur(10px);
+  }
+  to{
+    opacity:1;
+    transform:scale(1) translateY(0);
+    filter:blur(0);
+  }
+}
+
+/* input focus glow أقوى */
+input:focus{
+  box-shadow:
+    0 0 10px rgba(6,182,212,0.25),
+    0 0 30px rgba(124,58,237,0.15);
+}
+
+/* زر دخول Unlock effect */
+button:active{
+  transform:scale(0.98);
+}
+
+/* تحسين النص */
+h2{
+  letter-spacing:0.5px;
+}
+.hero-icon{
+  font-size:42px;
+  margin-bottom:10px;
+  animation:floatIcon 2.5s ease-in-out infinite;
+  filter:drop-shadow(0 0 15px rgba(124,58,237,0.4));
+}
+
+@keyframes floatIcon{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+
+/* تحسين بسيط لحركة الكارت عند الدخول */
+.card{
+  animation:cardEnter 0.7s ease;
+}
+
+@keyframes cardEnter{
+  from{
+    opacity:0;
+    transform:scale(0.9) translateY(20px);
+    filter:blur(10px);
+  }
+  to{
+    opacity:1;
+    transform:scale(1) translateY(0);
+    filter:blur(0);
+  }
+}
+
+/* input focus glow أقوى */
+input:focus{
+  box-shadow:
+    0 0 10px rgba(6,182,212,0.25),
+    0 0 30px rgba(124,58,237,0.15);
+}
+
+/* زر دخول Unlock effect */
+button:active{
+  transform:scale(0.98);
+}
+
+/* تحسين النص */
+h2{
+  letter-spacing:0.5px;
+}
+
+/* ===== CINEMATIC BACKGROUND ===== */
+#bgVideo{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+  filter:brightness(0.4) contrast(1.2);
+}
+
+.dark-overlay{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at center,
+    rgba(0,0,0,0.4),
+    rgba(0,0,0,0.85)
+  );
+  z-index:-1;
+}
+
+/* ===== CARD CINEMATIC UPGRADE ===== */
+.card{
+  animation:cinematicEnter 1s ease;
+  backdrop-filter:blur(25px);
+  border:1px solid rgba(255,255,255,0.12);
+  box-shadow:
+    0 0 60px rgba(124,58,237,0.25),
+    0 0 120px rgba(6,182,212,0.1);
+}
+
+@keyframes cinematicEnter{
+  0%{
+    opacity:0;
+    transform:scale(0.85) translateY(30px);
+    filter:blur(10px);
+  }
+  100%{
+    opacity:1;
+    transform:scale(1);
+    filter:blur(0);
+  }
+}
+
+/* ===== INPUT CINEMATIC ===== */
+input{
+  letter-spacing:1px;
+  transition:0.4s;
+}
+
+input:focus{
+  transform:scale(1.03);
+  box-shadow:
+    0 0 10px rgba(6,182,212,0.4),
+    0 0 40px rgba(124,58,237,0.2);
+}
+
+/* ===== BUTTON CINEMATIC ===== */
+button{
+  position:relative;
+  overflow:hidden;
+}
+
+button::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:120%;
+  height:100%;
+  background:linear-gradient(120deg,
+    transparent,
+    rgba(255,255,255,0.25),
+    transparent
+  );
+  transition:0.6s;
+}
+
+button:hover::before{
+  left:120%;
+}
+
+/* ===== LOADING SCAN EFFECT ===== */
+.scan-line{
+  position:absolute;
+  width:100%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#06b6d4,transparent);
+  animation:scan 1.2s infinite;
+}
+
+@keyframes scan{
+  0%{top:0;opacity:0}
+  50%{opacity:1}
+  100%{top:100%;opacity:0}
+}
+
+.card:hover{
+  transform:translateY(-5px) scale(1.01);
+  transition:0.3s;
+}
+
+/* ===== HUD GRID BACKGROUND ===== */
+.hud-grid{
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  opacity:0.15;
+  z-index:-2;
+  animation:gridMove 20s linear infinite;
+}
+
+@keyframes gridMove{
+  from{transform:translateY(0)}
+  to{transform:translateY(60px)}
+}
+
+/* ===== TOP HUD ===== */
+.hud-top{
+  position:fixed;
+  top:15px;
+  left:20px;
+  right:20px;
+  display:flex;
+  justify-content:space-between;
+  color:#06b6d4;
+  font-size:12px;
+  letter-spacing:2px;
+  opacity:0.8;
+  z-index:2;
+}
+
+.hud-logo{
+  font-weight:800;
+}
+
+.hud-status{
+  color:#22c55e;
+  animation:pulse 2s infinite;
+}
+
+/* ===== CARD AAA STYLE ===== */
+.card{
+  position:relative;
+  width:350px;
+  padding:30px;
+  border-radius:24px;
+  overflow:hidden;
+
+  background:rgba(10,15,30,0.55);
+
+  backdrop-filter:blur(22px);
+
+  animation:cinematicEnter 1s ease;
+
+  box-shadow:
+    0 0 40px rgba(124,58,237,0.18),
+    0 0 80px rgba(6,182,212,0.08);
+}
+
+/* ===== RGB BORDER ===== */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:24px;
+
+  background:conic-gradient(
+    from 0deg,
+    #ff00ff,
+    #00ffff,
+    #7c3aed,
+    #06b6d4,
+    #ff00ff
+  );
+
+  animation:rgbRotate 4s linear infinite;
+
+  z-index:-2;
+}
+
+/* طبقة داخلية لعزل المحتوى */
+.card::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  border-radius:22px;
+
+  background:rgba(10,15,30,0.92);
+
+  backdrop-filter:blur(20px);
+
+  z-index:-1;
+}
+
+/* دوران RGB */
+@keyframes rgbRotate{
+  from{
+    transform:rotate(0deg);
+  }
+
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+.card{
+  box-shadow:
+    0 0 20px rgba(255,0,255,0.25),
+    0 0 40px rgba(0,255,255,0.2),
+    0 0 80px rgba(124,58,237,0.15);
+}
+
+
+/* ===== INPUT AAA ===== */
+input{
+  border:1px solid rgba(255,255,255,0.1);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-weight:700;
+}
+
+input:focus{
+  border-color:#06b6d4;
+  box-shadow:0 0 25px rgba(6,182,212,0.25);
+}
+
+/* ===== BUTTON LOCKED STATE ===== */
+button{
+  position:relative;
+  overflow:hidden;
+}
+
+button::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,transparent,#06b6d4,transparent);
+  transform:translateX(-100%);
+  animation:btnGlow 3s infinite;
+}
+
+@keyframes btnGlow{
+  0%{transform:translateX(-100%)}
+  100%{transform:translateX(100%)}
+}
+
+/* ===== GLITCH TITLE EFFECT ===== */
+.card h2{
+  position:relative;
+}
+
+.card h2::before,
+.card h2::after{
+  content:attr(data-text);
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  overflow:hidden;
+  opacity:0.6;
+}
+
+.card h2::before{
+  color:#06b6d4;
+  transform:translateX(-2px);
+  animation:glitch 2s infinite;
+}
+
+.card h2::after{
+  color:#7c3aed;
+  transform:translateX(2px);
+  animation:glitch 1.5s infinite;
+}
+
+@keyframes glitch{
+  0%{clip-path: inset(0 0 80% 0);}
+  50%{clip-path: inset(30% 0 30% 0);}
+  100%{clip-path: inset(80% 0 0 0);}
+}
+
+/* ===== EXAM CINEMATIC BACKGROUND ===== */
+
+.exam-bg{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  z-index:-5;
+
+  background:
+    radial-gradient(circle at top left,#111827,#050816 60%);
+}
+
+/* ===== MOVING ORBS ===== */
+
+.bg-orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.35;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+}
+
+.orb1{
+  width:400px;
+  height:400px;
+  background:#7c3aed;
+  top:-120px;
+  left:-100px;
+
+  animation:moveOrb1 18s infinite alternate;
+}
+
+.orb2{
+  width:350px;
+  height:350px;
+  background:#06b6d4;
+  bottom:-100px;
+  right:-80px;
+
+  animation:moveOrb2 22s infinite alternate;
+}
+
+.orb3{
+  width:260px;
+  height:260px;
+  background:#ff00ff;
+  top:40%;
+  left:45%;
+
+  opacity:.18;
+
+  animation:moveOrb3 15s infinite alternate;
+}
+
+@keyframes moveOrb1{
+  from{
+    transform:translate(0,0) scale(1);
+  }
+
+  to{
+    transform:translate(180px,120px) scale(1.25);
+  }
+}
+
+@keyframes moveOrb2{
+  from{
+    transform:translate(0,0) scale(1);
+  }
+
+  to{
+    transform:translate(-180px,-120px) scale(1.2);
+  }
+}
+
+@keyframes moveOrb3{
+  from{
+    transform:translate(-50px,-30px);
+  }
+
+  to{
+    transform:translate(60px,50px);
+  }
+}
+
+/* ===== GRID ===== */
+
+.grid-lines{
+  position:absolute;
+  inset:0;
+
+  background:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+
+  background-size:50px 50px;
+
+  opacity:.15;
+
+  animation:gridMove 14s linear infinite;
+}
+
+@keyframes gridMove{
+  from{
+    transform:translateY(0);
+  }
+
+  to{
+    transform:translateY(50px);
+  }
+}
+
+/* ===== QUESTION TRANSITION EFFECT ===== */
+
+.question-transition{
+  position:absolute;
+  inset:0;
+
+  background:linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.04),
+    transparent
+  );
+
+  transform:translateX(-100%);
+
+  pointer-events:none;
+}
+
+.question-transition.active{
+  animation:questionFlash .9s ease;
+}
+
+@keyframes questionFlash{
+  from{
+    transform:translateX(-100%);
+    opacity:0;
+  }
+
+  30%{
+    opacity:1;
+  }
+
+  to{
+    transform:translateX(100%);
+    opacity:0;
+  }
+}
+/* ===== MOVING EDUNOVA BACKGROUND ===== */
+
+.edunova-bg{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  z-index:-3;
+
+  pointer-events:none;
+}
+
+/* النصوص */
+.edunova-bg div{
+
+  position:absolute;
+
+  font-size:120px;
+  font-weight:900;
+  letter-spacing:14px;
+
+  white-space:nowrap;
+
+  text-transform:uppercase;
+
+  opacity:450;
+
+  color:transparent;
+
+  background:conic-gradient(
+    from 0deg,
+    #ff00ff,
+    #00ffff,
+    #7c3aed,
+    #06b6d4,
+    #ff00ff
+  );
+
+  background-size:200% 200%;
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  filter:
+    drop-shadow(0 0 8px rgba(255,0,255,0.25))
+    drop-shadow(0 0 18px rgba(0,255,255,0.22))
+    drop-shadow(0 0 28px rgba(124,58,237,0.2));
+
+  animation:
+    moveHorizontal linear infinite,
+    rgbRotateText 4s linear infinite,
+    glowPulse 3s ease-in-out infinite;
+}
+
+
+/* أماكن مختلفة */
+.edunova-bg div:nth-child(1){
+  top:8%;
+  animation-duration:18s;
+}
+
+.edunova-bg div:nth-child(2){
+  top:32%;
+  animation-duration:22s;
+  animation-direction:reverse;
+  font-size:100px;
+}
+
+.edunova-bg div:nth-child(3){
+  top:58%;
+  animation-duration:20s;
+}
+
+.edunova-bg div:nth-child(4){
+  top:80%;
+  animation-duration:25s;
+  animation-direction:reverse;
+  font-size:90px;
+}
+
+/* الحركة الأفقية */
+@keyframes moveHorizontal{
+
+  from{
+    transform:translateX(-120%);
+  }
+
+  to{
+    transform:translateX(120%);
+  }
+}
+
+/* تحريك ألوان RGB */
+@keyframes rgbFlow{
+
+  0%{
+    filter:
+      drop-shadow(0 0 10px rgba(255,0,255,0.22))
+      drop-shadow(0 0 20px rgba(0,255,255,0.18));
+  }
+
+  50%{
+    filter:
+      drop-shadow(0 0 18px rgba(0,255,255,0.3))
+      drop-shadow(0 0 30px rgba(124,58,237,0.25));
+  }
+
+  100%{
+    filter:
+      drop-shadow(0 0 10px rgba(255,0,255,0.22))
+      drop-shadow(0 0 20px rgba(0,255,255,0.18));
+  }
+}
+html, body{
+  width:100%;
+  height:100%;
+  overflow-x:hidden;
+}
+
+/* تحسين الموبايل */
+@media (max-width: 768px){
+
+  .card{
+    width:92%;
+    padding:22px;
+    border-radius:18px;
+  }
+
+  h2{
+    font-size:18px;
+  }
+
+  input{
+    font-size:14px;
+    padding:10px;
+  }
+
+  button{
+    font-size:14px;
+    padding:11px;
+  }
+
+}
+@media (max-width: 768px){
+
+  .bg-orb{
+    filter:blur(60px); /* أخف من 90 */
+    opacity:.25;
+  }
+
+  .edunova-bg div{
+    font-size:70px !important;
+    opacity:.12;
+  }
+
+  .grid-lines{
+    opacity:.08;
+  }
+
+}
+.card{
+  max-width:420px;
+  width:90%;
+}
+
+.edunova-bg div{
+  font-size:clamp(50px, 12vw, 120px);
+}
+input, button{
+  border-radius:12px;
+  -webkit-tap-highlight-color:transparent;
+}
+
+button{
+  touch-action:manipulation;
+}
+@media (max-width: 768px){
+  .exam-bg,
+  .edunova-bg{
+    transform:translateZ(0);
+    will-change:transform;
+  }
+}
+</style>
+</head>
+ 
+
+<body>
+ <video autoplay muted loop id="bgVideo">
+  <source src="https://cdn.coverr.co/videos/coverr-dark-digital-code-9726/1080p.mp4" type="video/mp4">
+</video>
+<div class="edunova-bg">
+  <div>EDUNOVA</div>
+  <div>EDUNOVA</div>
+  <div>EDUNOVA</div>
+  <div>EDUNOVA</div>
+</div>
+
+<div class="exam-bg">
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+
+  <div class="grid-lines"></div>
+
+  <div class="question-transition"></div>
+</div>
+
+<div class="dark-overlay"></div>
+
+<div class="hud-grid"></div>
+
+<div class="hud-top">
+  <div class="hud-logo">EDUNOVA // EXAM SYSTEM</div>
+  <div class="hud-status">SECURE NODE ACTIVE</div>
+</div>
+
+<div class="card">
+  <div class="hero-icon">🔐</div>
+  <h2>EduNova</h2>
+  <br>
+  <h2> Exam Access V 1.2</h2>
+  <h2 data-text="تسجيل الدخول">تسجيل الدخول</h2>
+
+  
+
+ <input id="codeInput" placeholder="أدخل الكود" />
+
+ <button id="loginBtn">دخول</button>
+
+  <div class="msg" id="msg"></div>
+</div>
+
+<div id="loginOverlay" class="overlay hidden">
+  <div class="box">
+    <h2 id="welcomeText">مرحباً 👋</h2>
+    <p>جاري تجهيز الامتحان...</p>
+  </div>
+</div>
+<div id="popup" class="popup hidden">
+  <div class="popup-box">
+    <div id="popupIcon">⚠️</div>
+    <h2 id="popupTitle">رسالة</h2>
+    <p id="popupMsg">...</p>
+
+    <button id="popupBtn">حسناً</button>
+  </div>
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  query,
+  where,
+  doc,
+  getDoc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+
+/* ================= FIREBASE ================= */
+const firebaseConfig = {
+   apiKey: "AIzaSyB6_HkPcbAhyZG8joikJr_kPK-6UACxldg",
+ authDomain: "plat-form-97b8d.firebaseapp.com",
+  projectId: "plat-form-97b8d",
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+/* ================= ELEMENTS ================= */
+const loginBtn = document.getElementById("loginBtn");
+const codeInput = document.getElementById("codeInput");
+
+/* ================= OVERLAY ================= */
+/* ================= ULTRA LOADING OVERLAY ================= */
+function showOverlay(name) {
+
+  const overlay = document.createElement("div");
+
+  overlay.innerHTML = `
+  
+  <style>
+
+    .ultra-loader-overlay{
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(2,6,23,0.72);
+      backdrop-filter:blur(18px);
+      z-index:999999;
+      overflow:hidden;
+    }
+
+    /* خلفية متحركة */
+    .ultra-loader-overlay::before{
+      content:"";
+      position:absolute;
+      width:700px;
+      height:700px;
+      background:radial-gradient(circle,
+        rgba(124,58,237,0.25),
+        transparent 70%);
+      animation:rotateGlow 10s linear infinite;
+    }
+
+    .ultra-loader-overlay::after{
+      content:"";
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:radial-gradient(circle,
+        rgba(6,182,212,0.2),
+        transparent 70%);
+      animation:rotateGlowReverse 12s linear infinite;
+    }
+
+    @keyframes rotateGlow{
+      from{transform:rotate(0deg) scale(1)}
+      to{transform:rotate(360deg) scale(1.2)}
+    }
+
+    @keyframes rotateGlowReverse{
+      from{transform:rotate(360deg) scale(1)}
+      to{transform:rotate(0deg) scale(1.15)}
+    }
+
+    /* البوكس */
+    .ultra-loader-box{
+      position:relative;
+      width:340px;
+      padding:35px 25px;
+      border-radius:28px;
+      background:rgba(15,23,42,0.45);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(25px);
+      text-align:center;
+      overflow:hidden;
+
+      box-shadow:
+        0 0 40px rgba(124,58,237,0.25),
+        0 0 90px rgba(6,182,212,0.12);
+    }
+
+    /* خط ضوئي متحرك */
+    .ultra-loader-box::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(6,182,212,0.4),
+        transparent
+      );
+      animation:borderMove 3s linear infinite;
+    }
+
+    @keyframes borderMove{
+      0%{transform:translateX(-100%)}
+      100%{transform:translateX(100%)}
+    }
+
+    .loader-icon{
+      font-size:45px;
+      margin-bottom:10px;
+      animation:floatIcon 2s ease-in-out infinite;
+      filter:drop-shadow(0 0 20px rgba(124,58,237,0.4));
+    }
+
+    @keyframes floatIcon{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-8px)}
+    }
+
+    .loader-title{
+      font-size:22px;
+      font-weight:800;
+      margin-bottom:8px;
+      color:white;
+    }
+
+    .loader-sub{
+      opacity:.75;
+      font-size:14px;
+      margin-bottom:30px;
+      color:#cbd5e1;
+    }
+
+    /* ===== WAVE DOTS ===== */
+    .wave-loader{
+      display:flex;
+      justify-content:center;
+      align-items:flex-end;
+      gap:10px;
+      height:50px;
+    }
+
+    .wave-loader span{
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      background:linear-gradient(180deg,#06b6d4,#7c3aed);
+
+      animation:wave 1s infinite ease-in-out;
+
+      box-shadow:
+        0 0 10px rgba(6,182,212,0.5),
+        0 0 20px rgba(124,58,237,0.3);
+    }
+
+    .wave-loader span:nth-child(2){
+      animation-delay:.1s;
+    }
+
+    .wave-loader span:nth-child(3){
+      animation-delay:.2s;
+    }
+
+    .wave-loader span:nth-child(4){
+      animation-delay:.3s;
+    }
+
+    .wave-loader span:nth-child(5){
+      animation-delay:.4s;
+    }
+
+    @keyframes wave{
+      0%,100%{
+        transform:translateY(0) scale(1);
+        opacity:.5;
+      }
+
+      50%{
+        transform:translateY(-20px) scale(1.3);
+        opacity:1;
+      }
+    }
+
+  </style>
+
+  <div class="ultra-loader-overlay">
+
+    <div class="ultra-loader-box">
+
+      <div class="loader-icon">🚀</div>
+
+      <div class="loader-title">
+        أهلاً ${name}
+      </div>
+
+      <div class="loader-sub">
+        جاري تحميل الامتحان وتأمين الجلسة...
+      </div>
+
+      <div class="wave-loader">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+    </div>
+
+  </div>
+  `;
+
+  document.body.appendChild(overlay);
+}
+
+
+/* ================= LOGIN ================= */
+loginBtn.onclick = async function () {
+
+  /* ===== إظهار اللودنج فور الضغط ===== */
+  showOverlay("جاري التحقق");
+
+  loginBtn.disabled = true;
+  loginBtn.style.opacity = ".7";
+  loginBtn.innerText = "جاري التحميل...";
+
+  const code = codeInput.value.trim();
+
+  if (!code) {
+
+    document.querySelector(".ultra-loader-overlay")?.remove();
+
+    loginBtn.disabled = false;
+    loginBtn.style.opacity = "1";
+    loginBtn.innerText = "دخول";
+
+    showPopup("empty", "من فضلك أدخل الكود أولاً قبل المتابعة");
+    return;
+  }
+
+  try {
+
+    const q = query(collection(db, "students"), where("code", "==", code));
+    const snap = await getDocs(q);
+
+    if (snap.empty) {
+
+      document.querySelector(".ultra-loader-overlay")?.remove();
+
+      loginBtn.disabled = false;
+      loginBtn.style.opacity = "1";
+      loginBtn.innerText = "دخول";
+
+      showPopup("error_code", "الكود الذي أدخلته غير موجود");
+      return;
+    }
+
+    const docData = snap.docs[0];
+    const student = docData.data();
+    const studentId = docData.id;
+
+    const examCheck = await getDoc(
+      doc(db, "students", studentId, "meta", "login")
+    );
+
+    if (examCheck.exists() && examCheck.data().used === true) {
+
+      document.querySelector(".ultra-loader-overlay")?.remove();
+
+      loginBtn.disabled = false;
+      loginBtn.style.opacity = "1";
+      loginBtn.innerText = "دخول";
+
+      showPopup(
+        "already",
+        "لقد قمت بتسجيل الدخول من قبل"
+      );
+
+      return;
+    }
+
+    localStorage.setItem("studentId", studentId);
+    localStorage.setItem("studentName", student.name);
+    localStorage.setItem("studentCode", student.code);
+
+    await setDoc(
+      doc(db, "students", studentId, "meta", "login"),
+      {
+        used: true,
+        time: Date.now()
+      }
+    );
+
+    /* ===== تحديث اسم اللودنج ===== */
+    document.querySelector(".loader-title").innerText =
+      "أهلاً " + student.name;
+
+    setTimeout(() => {
+      window.location.href = "welcome.html";
+    }, 10000);
+
+  } catch (err) {
+
+    console.error(err);
+
+    document.querySelector(".ultra-loader-overlay")?.remove();
+
+    loginBtn.disabled = false;
+    loginBtn.style.opacity = "1";
+    loginBtn.innerText = "دخول";
+
+    showPopup("error", "حدث خطأ أثناء تسجيل الدخول");
+
+  }
+};
+function showPopup(type, message) {
+
+  const popup = document.getElementById("popup");
+  const icon = document.getElementById("popupIcon");
+  const title = document.getElementById("popupTitle");
+  const msg = document.getElementById("popupMsg");
+
+  popup.classList.remove("hidden");
+
+  if (type === "error_code") {
+    icon.innerText = "❌";
+    title.innerText = "كود غير صحيح";
+  }
+
+  if (type === "already") {
+    icon.innerText = "⚠️";
+    title.innerText = "تنبيه";
+  }
+
+  if (type === "error") {
+    icon.innerText = "🔥";
+    title.innerText = "حدث خطأ";
+  }
+
+  if (type === "empty") {
+    icon.innerText = "⌨️";
+    title.innerText = "تنبيه";
+  }
+
+  msg.innerText = message;
+
+  document.getElementById("popupBtn").onclick = () => {
+    popup.classList.add("hidden");
+  };
+}
+
+
+function animateQuestionBackground(){
+
+  const effect = document.querySelector(".question-transition");
+
+  effect.classList.remove("active");
+
+  void effect.offsetWidth;
+
+  effect.classList.add("active");
+}
+animateQuestionBackground();
+
+setInterval(() => {
+  animateQuestionBackground();
+}, 3000);
+
+</script>
+
+</body>
+</html>

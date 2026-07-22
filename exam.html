@@ -1,0 +1,4071 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صفحة الامتحان</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{
+  --bg1:#050816;
+  --bg2:#0b1220;
+  --bg3:#0f172a;
+  --glass:rgba(255,255,255,0.06);
+  --stroke:rgba(255,255,255,0.08);
+  --primary:#7c3aed;
+  --accent:#06b6d4;
+  --text:#e5e7eb;
+  --green:#22c55e;
+  --red:#ef4444;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Cairo',sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:linear-gradient(-45deg,#050816,#0b1220,#0f172a,#111827);
+  background-size:400% 400%;
+  animation:bg 12s ease infinite;
+  color:var(--text);
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* ================= HEADER ================= */
+header{
+  height:15%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px;
+  background:var(--glass);
+  border-bottom:1px solid var(--stroke);
+  backdrop-filter:blur(15px);
+  animation:fade .5s ease;
+}
+
+/* exam name */
+.exam-name{
+  font-weight:700;
+  font-size:18px;
+}
+
+/* timer center */
+.timer-box{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.timer{
+  font-size:18px;
+  font-weight:700;
+  padding:8px 16px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  box-shadow:0 0 20px rgba(124,58,237,0.3);
+}
+
+/* nav buttons */
+.nav-btn{
+  padding:8px 12px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  color:white;
+  background:rgba(255,255,255,0.08);
+  transition:.3s;
+}
+
+.nav-btn:hover{
+  transform:translateY(-2px);
+  background:rgba(255,255,255,0.15);
+}
+
+/* submit */
+.submit{
+  padding:10px 14px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  color:white;
+  background:linear-gradient(135deg,#ef4444,#f97316);
+  transition:.3s;
+}
+
+.submit:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 20px rgba(239,68,68,0.3);
+}
+
+/* ================= BODY ================= */
+.container{
+  flex:1;
+  display:flex;
+  gap:20px;
+  padding:20px;
+  animation:fade .6s ease;
+}
+
+/* question card */
+/* ===== QUESTION CARD NEW LAYOUT ===== */
+.question-card{
+  flex:1;
+  background:var(--glass);
+  border:1px solid var(--stroke);
+  border-radius:22px;
+  backdrop-filter:blur(18px);
+  position:relative;
+  overflow:hidden;
+
+  display:flex;
+  flex-direction:column;
+
+  min-height:520px;
+  padding:0;
+}
+
+/* glow */
+.question-card::before{
+  content:"";
+  position:absolute;
+  inset:-60%;
+  background:radial-gradient(circle,rgba(124,58,237,0.18),transparent);
+  pointer-events:none;
+}
+
+/* ===== TOP QUESTION AREA ===== */
+.question-text{
+  height:25%;
+  min-height:120px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:20px;
+
+  text-align:center;
+  font-size:22px;
+  font-weight:700;
+  line-height:1.8;
+
+  border-bottom:1px solid rgba(255,255,255,0.08);
+
+  background:rgba(255,255,255,0.03);
+
+  z-index:2;
+}
+
+/* ===== IMAGE AREA ===== */
+.question-image-box{
+  height:75%;
+  position:relative;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:15px;
+
+  z-index:2;
+}
+
+.question-image-box img{
+  width:100%;
+  height:100%;
+
+  object-fit:contain;
+
+  border-radius:18px;
+
+  background:rgba(255,255,255,0.03);
+
+  box-shadow:0 0 25px rgba(0,0,0,0.35);
+}
+
+/* answers */
+.answers{
+  width:40%;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+/* answer card */
+/* ===== ANSWER CARD ===== */
+.answer{
+  flex:1;
+  min-height:85px;
+
+  background:var(--glass);
+  border:1px solid var(--stroke);
+  border-radius:18px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:14px 18px;
+
+  cursor:pointer;
+  transition:.3s;
+
+  backdrop-filter:blur(15px);
+
+  position:relative;
+  overflow:hidden;
+}
+
+/* hover */
+.answer:hover{
+  transform:translateX(-4px);
+  background:rgba(255,255,255,0.09);
+  border-color:rgba(124,58,237,0.4);
+}
+
+/* selected */
+/* ===== SELECTED ANSWER ===== */
+/* ===== SELECTED ANSWER ===== */
+.answer.selected{
+
+  background:rgba(34,197,94,0.10);
+
+  border:1px solid rgba(34,197,94,0.45);
+
+  box-shadow:
+    0 0 14px rgba(34,197,94,0.12),
+    inset 0 0 10px rgba(255,255,255,0.02);
+
+  backdrop-filter:blur(18px);
+
+  transform:scale(1.01);
+}
+
+/* glow خفيف */
+.answer.selected::before{
+  opacity:1;
+
+  background:radial-gradient(
+    circle,
+    rgba(34,197,94,0.10),
+    transparent 70%
+  );
+}
+
+/* النص */
+.answer.selected .answer-text{
+  color:#f0fdf4;
+}
+
+/* الحرف يفضل طبيعي */
+.answer.selected .answer-letter{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.08);
+  color:#e5e7eb;
+  box-shadow:none;
+}
+
+/* answer text */
+.answer-text{
+  flex:1;
+  text-align:center;
+  font-size:17px;
+  font-weight:700;
+  color:#e5e7eb;
+  line-height:1.7;
+  padding:0 10px;
+}
+
+/* letter box */
+.answer-letter{
+  width:48px;
+  height:48px;
+
+  border-radius:14px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:18px;
+  font-weight:900;
+
+  color:white;
+
+  background:linear-gradient(135deg,#7c3aed,#06b6d4);
+
+  box-shadow:
+    0 0 15px rgba(124,58,237,0.35),
+    inset 0 0 10px rgba(255,255,255,0.08);
+
+  flex-shrink:0;
+}
+
+/* glow effect */
+.answer::before{
+  content:"";
+  position:absolute;
+  inset:-60%;
+  background:radial-gradient(circle,
+    rgba(124,58,237,0.12),
+    transparent);
+
+  opacity:0;
+  transition:.4s;
+}
+
+.answer:hover::before{
+  opacity:1;
+}
+
+/* animations */
+@keyframes fade{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes slide{
+  from{opacity:0;transform:translateX(20px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+/* ===== QUESTION WRAPPER ===== */
+.question-wrapper{
+  flex:1;
+  display:flex;
+  gap:15px;
+}
+
+/* ===== MAIN QUESTION CARD ===== */
+.question-card{
+  flex:1;
+  background:var(--glass);
+  border:1px solid var(--stroke);
+  border-radius:18px;
+  padding:20px;
+  backdrop-filter:blur(18px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-size:20px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* glow */
+.question-card::before{
+  content:"";
+  position:absolute;
+  inset:-60%;
+  background:radial-gradient(circle,rgba(124,58,237,0.18),transparent);
+}
+
+/* ===== QUESTIONS LIST (RIGHT 15%) ===== */
+.questions-list{
+  width:15%;
+  max-width:90px;
+
+  /* 🔥 مهم: ثبات الارتفاع */
+  max-height: 530px;
+
+  background:var(--glass);
+  border:1px solid var(--stroke);
+  border-radius:16px;
+  padding:10px;
+  backdrop-filter:blur(18px);
+
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+
+  /* 🔥 السحر هنا */
+  overflow-y:auto;
+  overflow-x:hidden;
+
+  /* يمنع تمددها */
+  flex-shrink:0;
+}
+
+/* scroll styling */
+.questions-list::-webkit-scrollbar{
+  width:5px;
+}
+
+.questions-list::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,var(--primary),var(--accent));
+  border-radius:10px;
+}
+
+.questions-list::-webkit-scrollbar-track{
+  background:transparent;
+}
+
+/* question item */
+.q-item{
+  height:40px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  font-weight:600;
+  font-size:14px;
+  background:rgba(255,255,255,0.05);
+  transition:.3s;
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+.q-item:hover{
+  transform:scale(1.05);
+  background:rgba(255,255,255,0.1);
+}
+
+/* active question */
+.q-item.active{
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  box-shadow:0 0 15px rgba(124,58,237,0.3);
+  color:white;
+}
+
+.timer{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* ===== TIME CARD ===== */
+.time-card{
+  width:55px;
+  height:45px;
+  border-radius:12px;
+  background:var(--glass);
+  border:1px solid var(--stroke);
+  backdrop-filter:blur(15px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  font-weight:800;
+  box-shadow:0 0 15px rgba(0,0,0,0.3);
+  transition:.3s;
+  
+}
+
+.time-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 20px rgba(124,58,237,0.25);
+}
+
+/* ===== GLOW COLON ===== */
+.glow-colon{
+  font-size:22px;
+  font-weight:900;
+  color:var(--accent);
+  animation:pulse 1s infinite;
+  text-shadow:0 0 10px rgba(6,182,212,0.8),
+              0 0 20px rgba(124,58,237,0.6);
+}
+
+@keyframes pulse{
+  0%{opacity:1; transform:scale(1)}
+  50%{opacity:.6; transform:scale(1.2)}
+  100%{opacity:1; transform:scale(1)}
+}
+
+/* numbers inside */
+.time-card span{
+  color:#e5e7eb;
+  font-weight:900;
+  font-size:20px;
+  text-shadow:
+    0 0 6px rgba(6,182,212,0.6),
+    0 0 12px rgba(124,58,237,0.5);
+}
+.answer.selected{
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:white;
+  box-shadow:0 0 20px rgba(124,58,237,0.3);
+}
+.q-item{
+  font-size:14px;
+  font-weight:700;
+  color:#e5e7eb;
+}
+.q-item{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+}
+
+.q-item span:last-child{
+  font-size:12px;
+}
+
+/* 🟡 لم يتم الحل */
+.q-item.unanswered{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  color:#e5e7eb;
+}
+
+/* 🟢 تم الحل */
+.q-item.answered{
+  background:rgba(34,197,94,0.15);
+  border:1px solid rgba(34,197,94,0.4);
+  color:#22c55e;
+  box-shadow:0 0 10px rgba(34,197,94,0.15);
+}
+
+/* 🔵 السؤال الحالي */
+.q-item.current{
+  background:linear-gradient(135deg,#7c3aed,#06b6d4);
+  color:white;
+  box-shadow:0 0 15px rgba(124,58,237,0.3);
+  transform:scale(1.05);
+}
+.exam-name{
+  font-weight:800;
+  background:linear-gradient(45deg,#7c3aed,#06b6d4);
+  -webkit-background-clip:text;
+  color:transparent;
+  text-shadow:0 0 10px rgba(124,58,237,0.2);
+}
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter:blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+.hidden{
+  display:none;
+}
+
+.modal-box{
+  width:320px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:20px;
+  padding:25px;
+  text-align:center;
+  color:white;
+  box-shadow:0 0 30px rgba(124,58,237,0.3);
+  animation:pop .3s ease;
+}
+
+.modal-box h2{
+  margin-bottom:10px;
+  color:#ef4444;
+}
+
+.modal-box p{
+  margin-bottom:20px;
+  opacity:.9;
+}
+
+.modal-box button{
+  padding:10px 18px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#7c3aed,#06b6d4);
+  color:white;
+  font-weight:700;
+  transition:.3s;
+}
+
+.modal-box button:hover{
+  transform:scale(1.05);
+}
+
+@keyframes pop{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+.time-danger{
+  background:linear-gradient(135deg,#ef4444,#b91c1c) !important;
+  box-shadow:0 0 20px rgba(239,68,68,0.4) !important;
+  animation:shake 0.8s infinite;
+}
+
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-2px)}
+  50%{transform:translateX(2px)}
+  75%{transform:translateX(-2px)}
+  100%{transform:translateX(0)}
+}
+
+
+/* ================= RESPONSIVE EXAM PAGE ================= */
+
+/* تابلت */
+@media (max-width: 992px){
+
+  .container{
+    flex-direction:column;
+    gap:15px;
+  }
+
+  .answers{
+    width:100%;
+    flex-direction:row;
+    flex-wrap:wrap;
+  }
+
+  .answer{
+    flex:1 1 45%;
+    min-width:140px;
+  }
+
+  .questions-list{
+    width:100%;
+    max-width:100%;
+    flex-direction:row;
+    overflow-x:auto;
+    overflow-y:hidden;
+    max-height:none;
+    padding:8px;
+  }
+
+  .q-item{
+    min-width:45px;
+    height:40px;
+  }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 600px){
+
+  header{
+    flex-direction:column;
+    height:auto;
+    gap:10px;
+    padding:10px;
+    text-align:center;
+  }
+
+  .exam-name{
+    font-size:14px;
+  }
+
+  .container{
+    flex-direction:column;
+    padding:10px;
+    gap:10px;
+  }
+
+  /* السؤال */
+  .question-card{
+    font-size:16px;
+    padding:15px;
+    min-height:140px;
+  }
+
+  /* الإجابات */
+  .answers{
+    width:100%;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .answer{
+    width:100%;
+    font-size:15px;
+    padding:12px;
+  }
+
+  /* شريط الأسئلة */
+  .questions-list{
+    width:100%;
+    flex-direction:row;
+    overflow-x:auto;
+    overflow-y:hidden;
+    max-height:none;
+    padding:8px;
+    gap:8px;
+  }
+
+  .q-item{
+    min-width:45px;
+    height:40px;
+    font-size:13px;
+  }
+
+  /* التايمر */
+  .timer-box{
+    justify-content:center;
+    gap:8px;
+  }
+
+  .time-card{
+    width:45px;
+    height:40px;
+  }
+
+  .time-card span{
+    font-size:16px;
+  }
+
+  /* الأزرار */
+  .nav-btn, .submit{
+    padding:8px 12px;
+    font-size:14px;
+  }
+}
+
+/* ================= SMALL MOBILE ================= */
+@media (max-width: 380px){
+
+  .question-card{
+    font-size:15px;
+  }
+
+  .answer{
+    font-size:14px;
+    padding:10px;
+  }
+
+  .q-item{
+    min-width:40px;
+    height:36px;
+    font-size:12px;
+  }
+
+  .time-card{
+    width:40px;
+    height:36px;
+  }
+}
+/* ================= RESPONSIVE MOBILE ================= */
+@media (max-width: 768px){
+
+  body{
+    height:auto;
+    overflow-x:hidden;
+  }
+
+  /* الهيدر يبقى عمودي */
+  header{
+    flex-direction:column;
+    gap:10px;
+    height:auto;
+    padding:15px;
+    text-align:center;
+  }
+
+  .exam-name{
+    font-size:16px;
+  }
+
+  .timer-box{
+    flex-direction:row;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  /* ===== MAIN CONTAINER يتحول عمودي ===== */
+  .container{
+    flex-direction:column;
+    padding:10px;
+  }
+
+  /* السؤال فوق */
+  .question-wrapper{
+    flex-direction:column;
+  }
+
+  .question-card{
+    width:100%;
+    font-size:18px;
+    min-height:180px;
+  }
+
+  /* الإجابات تحت السؤال */
+  .answers{
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr;
+  }
+
+  .answer{
+    font-size:15px;
+    padding:14px;
+  }
+
+  /* قائمة الأسئلة تتحول أفقية Scroll */
+  .questions-list{
+    width:100%;
+    max-width:100%;
+    flex-direction:row;
+    overflow-x:auto;
+    overflow-y:hidden;
+    max-height:none;
+    padding:10px;
+  }
+
+  .q-item{
+    min-width:45px;
+    height:45px;
+    flex-shrink:0;
+  }
+
+  /* أزرار التنقل */
+  .nav-btn{
+    font-size:13px;
+    padding:6px 10px;
+  }
+
+  .submit{
+    width:100%;
+    margin-top:10px;
+  }
+}
+body{
+  overscroll-behavior: none;
+}
+@keyframes fadeInBlur {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes fadeOutBlur {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* overlay */
+.exam-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+}
+
+/* box */
+.exam-modal-box {
+  width: 320px;
+  padding: 22px;
+  border-radius: 18px;
+  text-align: center;
+  color: white;
+
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 0 40px rgba(124,58,237,0.25);
+
+  animation: fadeInBlur 0.35s ease forwards;
+}
+
+/* title */
+.exam-modal-box h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+  background: linear-gradient(45deg,#7c3aed,#06b6d4);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* buttons */
+.exam-modal-box button {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg,#ef4444,#b91c1c);
+  color: white;
+}
+
+.btn-success {
+  background: linear-gradient(135deg,#22c55e,#16a34a);
+  color: white;
+}
+
+.exam-modal-box button:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* ===== WARNING ANIMATED BANNER ===== */
+.fs-warning-banner{
+  margin-top:15px;
+  padding:12px;
+  border-radius:12px;
+  font-weight:900;
+  font-size:14px;
+  text-align:center;
+  color:#fff;
+
+  background:linear-gradient(90deg,#ef4444,#f97316,#ef4444);
+  background-size:200% 100%;
+
+  animation: glowMove 1.2s linear infinite, shake 0.6s infinite;
+  box-shadow:0 0 20px rgba(239,68,68,0.5);
+}
+
+/* حركة الإضاءة */
+@keyframes glowMove{
+  0%{background-position:0% 50%}
+  100%{background-position:200% 50%}
+}
+
+/* نبض + لفت الانتباه */
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-2px)}
+  50%{transform:translateX(2px)}
+  75%{transform:translateX(-2px)}
+  100%{transform:translateX(0)}
+}
+@media (max-width:768px){
+
+  .question-card{
+    min-height:420px;
+  }
+
+  .question-text{
+    height:30%;
+    font-size:18px;
+    padding:15px;
+  }
+
+  .question-image-box{
+    height:70%;
+    padding:10px;
+  }
+}
+/* ================= QUESTION TRANSITIONS ================= */
+
+@keyframes questionOut{
+  0%{
+    opacity:1;
+    transform:translateX(0) scale(1);
+    filter:blur(0);
+  }
+
+  100%{
+    opacity:0;
+    transform:translateX(-60px) scale(.96);
+    filter:blur(8px);
+  }
+}
+
+@keyframes questionIn{
+  0%{
+    opacity:0;
+    transform:translateX(60px) scale(.96);
+    filter:blur(8px);
+  }
+
+  100%{
+    opacity:1;
+    transform:translateX(0) scale(1);
+    filter:blur(0);
+  }
+}
+
+/* خروج */
+.question-card.animate-out{
+  animation:questionOut .28s ease forwards;
+}
+
+/* دخول */
+.question-card.animate-in{
+  animation:questionIn .45s cubic-bezier(.22,1,.36,1);
+}
+
+/* answers animation */
+.answer{
+  opacity:0;
+  transform:translateY(15px);
+}
+
+.answer.show{
+  animation:answerShow .45s ease forwards;
+}
+
+@keyframes answerShow{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+.question-card{
+  transform-style:preserve-3d;
+  perspective:1000px;
+}
+/* ================= TIME FINISHED MODAL ================= */
+
+.timeup-overlay{
+  position:fixed;
+  inset:0;
+
+  background:rgba(0,0,0,0.72);
+  backdrop-filter:blur(12px);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  z-index:999999;
+
+  animation:fadeIn .35s ease;
+}
+
+.timeup-box{
+
+  width:340px;
+  padding:28px 24px;
+
+  border-radius:24px;
+
+  background:rgba(255,255,255,0.06);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter:blur(20px);
+
+  text-align:center;
+
+  box-shadow:
+    0 0 40px rgba(124,58,237,0.22),
+    inset 0 0 15px rgba(255,255,255,0.03);
+
+  animation:modalPop .4s cubic-bezier(.22,1,.36,1);
+}
+
+/* icon */
+.timeup-icon{
+
+  width:90px;
+  height:90px;
+
+  margin:auto auto 18px;
+
+  border-radius:50%;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:38px;
+
+  background:rgba(239,68,68,0.12);
+
+  border:1px solid rgba(239,68,68,0.35);
+
+  color:#ef4444;
+
+  box-shadow:
+    0 0 25px rgba(239,68,68,0.18);
+
+  animation:pulseTime 1.2s infinite;
+}
+
+/* title */
+.timeup-title{
+  font-size:24px;
+  font-weight:900;
+  margin-bottom:10px;
+  color:white;
+}
+
+/* text */
+.timeup-text{
+  color:#d1d5db;
+  line-height:1.9;
+  font-size:15px;
+}
+
+/* loader */
+.timeup-loader{
+
+  width:100%;
+  height:8px;
+
+  margin-top:22px;
+
+  border-radius:999px;
+
+  overflow:hidden;
+
+  background:rgba(255,255,255,0.06);
+}
+
+.timeup-loader span{
+  display:block;
+  height:100%;
+  width:100%;
+
+  background:linear-gradient(90deg,#7c3aed,#06b6d4);
+
+  animation:loaderMove 2.5s linear forwards;
+}
+
+/* animations */
+@keyframes loaderMove{
+  from{width:100%}
+  to{width:0%}
+}
+
+@keyframes modalPop{
+  from{
+    opacity:0;
+    transform:scale(.82) translateY(20px);
+    filter:blur(10px);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1) translateY(0);
+    filter:blur(0);
+  }
+}
+
+@keyframes pulseTime{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+/* ================= LAST MINUTE WARNING ================= */
+
+.warning-overlay{
+  position:fixed;
+  inset:0;
+
+  background:rgba(0,0,0,0.65);
+  backdrop-filter:blur(10px);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  z-index:999999;
+
+  animation:fadeWarn .3s ease;
+}
+
+.warning-box{
+
+  width:330px;
+
+  padding:26px 22px;
+
+  border-radius:24px;
+
+  text-align:center;
+
+  background:rgba(255,255,255,0.06);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter:blur(20px);
+
+  box-shadow:
+    0 0 35px rgba(245,158,11,0.18),
+    inset 0 0 12px rgba(255,255,255,0.03);
+
+  animation:warningPop .35s cubic-bezier(.22,1,.36,1);
+}
+
+/* icon */
+.warning-icon{
+
+  width:85px;
+  height:85px;
+
+  margin:auto auto 18px;
+
+  border-radius:50%;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:36px;
+
+  color:#f59e0b;
+
+  background:rgba(245,158,11,0.12);
+
+  border:1px solid rgba(245,158,11,0.35);
+
+  box-shadow:
+    0 0 22px rgba(245,158,11,0.2);
+
+  animation:warningPulse 1s infinite;
+}
+
+/* title */
+.warning-title{
+  font-size:23px;
+  font-weight:900;
+  color:white;
+  margin-bottom:10px;
+}
+
+/* text */
+.warning-text{
+  color:#d1d5db;
+  line-height:1.9;
+  font-size:15px;
+}
+
+/* button */
+.warning-btn{
+
+  margin-top:22px;
+
+  border:none;
+
+  padding:12px 22px;
+
+  border-radius:14px;
+
+  cursor:pointer;
+
+  font-size:15px;
+  font-weight:800;
+
+  color:white;
+
+  background:linear-gradient(135deg,#f59e0b,#ea580c);
+
+  transition:.3s;
+
+  box-shadow:
+    0 0 20px rgba(245,158,11,0.22);
+}
+
+.warning-btn:hover{
+  transform:translateY(-2px) scale(1.03);
+}
+
+/* animations */
+@keyframes warningPulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+
+@keyframes warningPop{
+  from{
+    opacity:0;
+    transform:scale(.82) translateY(20px);
+    filter:blur(10px);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1) translateY(0);
+    filter:blur(0);
+  }
+}
+
+@keyframes fadeWarn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+/* ================= IMAGE ZOOM MODAL ================= */
+
+.image-modal{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.92);
+    backdrop-filter: blur(10px);
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 9999999;
+}
+
+.image-modal.active{
+    display: flex;
+}
+
+.image-container{
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    touch-action: none;
+    cursor: grab;
+}
+
+.image-container:active{
+    cursor: grabbing;
+}
+
+.image-container img{
+    max-width: 90vw;
+    max-height: 90vh;
+
+    user-select: none;
+    -webkit-user-drag: none;
+
+    transform-origin: center center;
+    transition: transform .1s;
+}
+
+.close-image{
+    position: absolute;
+    top: 20px;
+    right: 30px;
+
+    color: white;
+    font-size: 50px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    z-index: 10;
+}
+/*================ Progress Bar ================*/
+
+.exam-progress{
+
+    width:100%;
+    height:5px;
+
+    background:rgba(255,255,255,.05);
+
+    overflow:hidden;
+
+    position:relative;
+}
+
+.exam-progress-fill{
+
+    width:0%;
+
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        #7c3aed,
+        #06b6d4,
+        #22c55e
+    );
+
+    background-size:300% 100%;
+
+    animation:progressGlow 3s linear infinite;
+
+    transition:width .45s cubic-bezier(.22,1,.36,1);
+
+    box-shadow:
+        0 0 10px rgba(6,182,212,.45),
+        0 0 20px rgba(124,58,237,.25);
+}
+
+@keyframes progressGlow{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    100%{
+        background-position:300% 50%;
+    }
+
+}
+
+.question-timer-card{
+
+    min-width:110px;
+
+    padding:10px 18px;
+
+    border-radius:14px;
+
+    background:#141414;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:6px;
+
+}
+
+.question-timer-card span{
+
+    font-size:12px;
+
+    color:#aaa;
+
+}
+
+.question-timer-card strong{
+
+    font-size:22px;
+
+    color:#00d4ff;
+
+    font-weight:bold;
+
+}
+
+.timeout-overlay{
+
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    backdrop-filter:blur(8px);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.35s;
+
+    z-index:999999;
+
+}
+
+.timeout-overlay.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+.timeout-modal{
+
+    position:relative;
+
+    width:430px;
+    max-width:92%;
+
+    padding:35px;
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+    160deg,
+    #101623,
+    #181d2f,
+    #111827);
+
+    box-shadow:
+    0 25px 80px rgba(0,0,0,.55);
+
+    isolation:isolate;
+
+    animation:popup .45s ease;
+
+}
+
+.timeout-modal::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-2px;
+
+    border-radius:24px;
+
+    background:linear-gradient(
+
+    90deg,
+
+    #00e5ff,
+
+    #7c4dff,
+
+    #ff0080,
+
+    #00ff88,
+
+    #00e5ff
+
+    );
+
+    background-size:400%;
+
+    animation:rgbBorder 5s linear infinite;
+
+    z-index:-2;
+
+}
+
+.timeout-modal::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:2px;
+
+    border-radius:22px;
+
+    background:
+
+    linear-gradient(
+
+    160deg,
+
+    #101623,
+
+    #181d2f,
+
+    #111827);
+
+    z-index:-1;
+
+}
+
+@keyframes rgbBorder{
+
+0%{
+
+background-position:0%;
+
+}
+
+100%{
+
+background-position:400%;
+
+}
+
+}
+
+@keyframes popup{
+
+from{
+
+opacity:0;
+
+transform:scale(.75);
+
+}
+
+to{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+}
+
+.timeout-overlay.show .timeout-modal{
+
+    transform:scale(1);
+
+}
+
+.timeout-icon{
+
+font-size:60px;
+
+margin-bottom:18px;
+
+animation:pulse 1.2s infinite;
+
+filter:
+
+drop-shadow(0 0 15px #00e5ff);
+
+}
+
+.timeout-modal h2{
+
+    color:white;
+
+    margin-bottom:15px;
+
+}
+
+.timeout-modal p{
+
+    color:#bdbdbd;
+
+    line-height:1.7;
+
+}
+
+.timeout-stats{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin:28px 0;
+
+    gap:15px;
+
+}
+
+.stat{
+
+position:relative;
+
+padding:18px;
+
+border-radius:18px;
+
+overflow:hidden;
+
+background:#151b29;
+
+flex:1;
+
+}
+
+.stat::before{
+
+content:"";
+
+position:absolute;
+
+inset:-1px;
+
+border-radius:18px;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+#00e5ff,
+
+#7c4dff,
+
+#00ff88,
+
+#00e5ff);
+
+background-size:300%;
+
+animation:rgbBorder 6s linear infinite;
+
+z-index:-2;
+
+}
+
+.stat::after{
+
+content:"";
+
+position:absolute;
+
+inset:1px;
+
+border-radius:17px;
+
+background:#171d2d;
+
+z-index:-1;
+
+}
+.stat span{
+
+    display:block;
+
+    color:#aaa;
+
+    margin-bottom:10px;
+
+}
+
+.stat strong{
+
+    font-size:26px;
+
+    color:#06b6d4;
+
+}
+
+.timeout-buttons{
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+.timeout-buttons button{
+
+    flex:1;
+
+    height:48px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+#stayBtn{
+
+    background:#444;
+
+    color:white;
+
+}
+
+#stayBtn:hover{
+
+    background:#555;
+
+}
+
+#nextBtn{
+
+background:
+
+linear-gradient(
+
+135deg,
+
+#06b6d4,
+
+#2563eb,
+
+#7c3aed);
+
+background-size:250%;
+
+animation:rgbBorder 4s linear infinite;
+
+color:white;
+
+border:none;
+
+}
+
+#nextBtn:hover{
+
+transform:translateY(-3px);
+
+box-shadow:
+
+0 0 30px rgba(0,229,255,.4);
+
+}
+@keyframes pulse{
+
+0%,100%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.15);
+
+}
+
+}
+
+/*==================================================
+                FLOATING CALCULATOR
+==================================================*/
+
+.calculator-toggle{
+
+    position:fixed;
+
+    left:25px;
+
+    bottom:25px;
+
+    width:65px;
+
+    height:65px;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    z-index:9998;
+
+    color:#fff;
+
+    font-size:24px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #06b6d4,
+        #2563eb,
+        #7c3aed
+    );
+
+    background-size:250%;
+
+    animation:
+    rgbBorder 6s linear infinite,
+    floatBtn 3s ease-in-out infinite;
+
+    box-shadow:
+    0 0 25px rgba(6,182,212,.45);
+
+    transition:.3s;
+
+}
+
+.calculator-toggle:hover{
+
+    transform:scale(1.08);
+
+}
+
+.hidden{
+
+    display:none;
+
+}
+
+/*==================================================
+                WINDOW
+==================================================*/
+
+.calculator-window{
+
+    position:fixed;
+
+    left:30px;
+
+    bottom:105px;
+
+    width:390px;
+
+    user-select:none;
+
+    z-index:99999;
+
+    animation:calculatorShow .35s ease;
+
+}
+
+/*==================================================
+                RGB BORDER
+==================================================*/
+
+.calculator-rgb{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:28px;
+
+    padding:2px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #00e5ff,
+        #7c3aed,
+        #ff0066,
+        #00ff88,
+        #00e5ff
+    );
+
+    background-size:400%;
+
+    animation:rgbBorder 5s linear infinite;
+
+    box-shadow:
+
+    0 0 20px rgba(0,229,255,.45),
+
+    0 0 40px rgba(124,58,237,.25);
+
+}
+
+.calculator-body{
+
+    position:relative;
+
+    margin:2px;
+
+    border-radius:26px;
+
+    overflow:hidden;
+
+    backdrop-filter:blur(22px);
+
+    background:
+    linear-gradient(
+        160deg,
+        rgba(15,20,35,.95),
+        rgba(25,30,45,.96),
+        rgba(18,22,38,.95)
+    );
+
+}
+
+/*==================================================
+                HEADER
+==================================================*/
+
+.calculator-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 22px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+    cursor:move;
+
+}
+
+.calculator-title{
+
+    display:flex;
+
+    gap:10px;
+
+    align-items:center;
+
+    color:#fff;
+
+    font-weight:bold;
+
+}
+
+.calculator-title i{
+
+    color:#00e5ff;
+
+    font-size:22px;
+
+}
+
+.calculator-actions{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+.calculator-actions button{
+
+    width:35px;
+
+    height:35px;
+
+    border:none;
+
+    cursor:pointer;
+
+    color:white;
+
+    border-radius:10px;
+
+    background:#222a42;
+
+    transition:.3s;
+
+}
+
+.calculator-actions button:hover{
+
+    background:#374151;
+
+}
+
+/*==================================================
+                DISPLAY
+==================================================*/
+
+.calculator-display{
+
+    padding:20px;
+
+}
+
+#calculatorExpression{
+
+    width:100%;
+
+    border:none;
+
+    outline:none;
+
+    background:transparent;
+
+    color:#b6c2d9;
+
+    font-size:18px;
+
+    text-align:right;
+
+}
+
+#calculatorResult{
+
+    margin-top:10px;
+
+    color:white;
+
+    font-size:34px;
+
+    font-weight:bold;
+
+    text-align:right;
+
+}
+
+/*==================================================
+                BUTTONS
+==================================================*/
+
+.calculator-buttons{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:12px;
+
+    padding:20px;
+
+}
+
+.calculator-buttons button{
+
+    height:62px;
+
+    border:none;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:20px;
+
+    background:#1f2937;
+
+    transition:.25s;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.calculator-buttons button:hover{
+
+    transform:translateY(-3px);
+
+    background:#273548;
+
+    box-shadow:
+
+    0 0 20px rgba(6,182,212,.25);
+
+}
+
+.operator{
+
+    background:
+
+    linear-gradient(
+
+    135deg,
+
+    #2563eb,
+
+    #7c3aed);
+
+}
+
+.equal{
+
+    background:
+
+    linear-gradient(
+
+    135deg,
+
+    #00bcd4,
+
+    #2563eb);
+
+}
+
+.action{
+
+    background:
+
+    linear-gradient(
+
+    135deg,
+
+    #ef4444,
+
+    #dc2626);
+
+}
+
+.zero{
+
+    grid-column:span 2;
+
+}
+
+/*==================================================
+                SCIENTIFIC
+==================================================*/
+
+.calculator-scientific{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:12px;
+
+    padding:0 20px 20px;
+
+}
+
+.calculator-scientific button{
+
+    height:50px;
+
+    border:none;
+
+    cursor:pointer;
+
+    color:white;
+
+    border-radius:14px;
+
+    background:#222a42;
+
+    transition:.3s;
+
+}
+
+.calculator-scientific button:hover{
+
+    background:#374151;
+
+}
+
+/*==================================================
+                ANIMATIONS
+==================================================*/
+
+@keyframes rgbBorder{
+
+0%{
+
+background-position:0%;
+
+}
+
+100%{
+
+background-position:400%;
+
+}
+
+}
+
+@keyframes calculatorShow{
+
+from{
+
+opacity:0;
+
+transform:translateY(35px) scale(.8);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0) scale(1);
+
+}
+
+}
+
+@keyframes floatBtn{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-8px);
+
+}
+
+}
+
+/*==================================================
+                MOBILE
+==================================================*/
+
+@media(max-width:768px){
+
+.calculator-window{
+
+width:92%;
+
+left:4%;
+
+bottom:90px;
+
+}
+
+.calculator-toggle{
+
+left:18px;
+
+bottom:18px;
+
+}
+
+}
+.ripple{
+
+position:absolute;
+
+width:12px;
+
+height:12px;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.6);
+
+transform:translate(-50%,-50%);
+
+animation:ripple .6s linear;
+
+pointer-events:none;
+
+}
+
+@keyframes ripple{
+
+from{
+
+opacity:.8;
+
+transform:translate(-50%,-50%) scale(1);
+
+}
+
+to{
+
+opacity:0;
+
+transform:translate(-50%,-50%) scale(15);
+
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+
+  <div class="exam-name">
+    EduNova 
+  </div>
+
+  <div class="question-timer-card">
+
+    <span>⏱ وقت السؤال</span>
+
+    <strong id="questionTimer">
+        00:00
+    </strong>
+
+</div>
+
+  <div class="timer-box">
+
+   
+
+    <div class="timer-box">
+
+  <button class="nav-btn" onclick="prev()">⏮ السابق</button>
+
+  <div class="timer">
+
+    <div class="time-card">
+      <span id="min">00</span>
+    </div>
+
+    <div class="glow-colon">:</div>
+
+    <div class="time-card">
+      <span id="sec">00</span>
+    </div>
+
+  </div>
+
+  <button class="nav-btn" onclick="next()">التالي ⏭</button>
+
+</div>
+
+    
+
+  </div>
+
+  <button onclick="submitExam()" class="submit">تسليم</button>
+
+
+</header>
+  <div class="exam-progress">
+    <div class="exam-progress-fill" id="examProgress"></div>
+</div>
+
+<!-- ===== BODY ===== -->
+<div class="container">
+
+  <!-- QUESTION BOX -->
+  <div class="question-wrapper">
+
+    <!-- QUESTION CARD -->
+              <!-- QUESTIONS LIST -->
+    <div class="questions-list">
+
+     
+
+    </div>
+    <div class="question-card">
+   
+
+      <div class="question-text">
+        ❓ هنا يظهر السؤال الحالي
+      </div>
+
+    </div>
+
+
+
+  </div>
+
+  <!-- ANSWERS -->
+  <div class="answers">
+
+    <div class="answer">الإجابة 1 <span>(أ)</span></div>
+    <div class="answer">الإجابة 2 <span>(ب)</span></div>
+    <div class="answer">الإجابة 3 <span>(ج)</span></div>
+    <div class="answer">الإجابة 4 <span>(د)</span></div>
+
+  </div>
+
+</div>
+
+<div id="blockModal" class="modal hidden">
+  <div class="modal-box">
+    <h2>🚫 تم الحظر</h2>
+    <p>لقد قمت بأداء هذا الامتحان من قبل</p>
+    <button onclick="goResult()">حسناً</button>
+  </div>
+</div>
+<div id="reloadModal" class="modal hidden">
+  <div class="modal-box">
+    <h2>⚠️ تنبيه مهم</h2>
+    <p>إذا قمت بعمل إعادة تحميل سيتم تسليم الامتحان تلقائياً</p>
+
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:15px">
+      
+      <button onclick="cancelReload()" style="
+        padding:10px 15px;
+        border:none;
+        border-radius:10px;
+        background:#22c55e;
+        color:white;
+        cursor:pointer;
+        font-weight:700;
+      ">
+        تراجع
+      </button>
+
+      <button onclick="confirmReloadSubmit()" style="
+        padding:10px 15px;
+        border:none;
+        border-radius:10px;
+        background:#ef4444;
+        color:white;
+        cursor:pointer;
+        font-weight:700;
+      ">
+        تأكيد
+      </button>
+
+    </div>
+  </div>
+</div>
+<div id="startGate" class="exam-modal-overlay">
+  <div class="exam-modal-box">
+    <h3>🚨 وضع الامتحان الآمن</h3>
+
+    <p>
+      يجب تشغيل وضع ملء الشاشة قبل بدء الامتحان
+    </p>
+
+    <button class="btn-success" onclick="enableFullscreen()">
+      تشغيل Fullscreen
+    </button>
+
+  <p id="fsWarning" style="margin-top:10px;color:#fbbf24;display:none;">
+  ⚠️ يجب البقاء في وضع ملء الشاشة
+</p>
+
+<div class="fs-warning-banner" id="exitWarning" style="display:none;">
+  🚨 يرجى العلم: عند الخروج من المتصفح أو تغيير التبويب سيتم تسليم الامتحان تلقائياً
+</div>
+  </div>
+</div>
+
+<!-- مودل تكبير الصورة -->
+<div id="imageModal" class="image-modal">
+    <span class="close-image">&times;</span>
+
+    <div class="image-container">
+        <img id="zoomImage" src="" alt="">
+    </div>
+</div>
+<div id="questionTimeoutModal" class="timeout-overlay">
+
+    <div class="timeout-modal">
+
+        <div class="timeout-icon">
+            ⏰
+        </div>
+
+        <h2>انتهى الوقت المقترح</h2>
+
+        <p>
+            لقد تجاوزت الوقت المقترح لهذا السؤال.
+        </p>
+
+        <div class="timeout-stats">
+
+            <div class="stat">
+                <span>الوقت المتبقي</span>
+                <strong id="remainExamTime">
+                    00:00
+                </strong>
+            </div>
+
+            <div class="stat">
+                <span>الأسئلة المتبقية</span>
+                <strong id="remainQuestions">
+                    0
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="timeout-buttons">
+
+            <button id="stayBtn">
+                متابعة الحل
+            </button>
+
+            <button id="nextBtn">
+                السؤال التالي
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!--================ Floating Calculator Button ================-->
+
+<button id="calculatorToggle" class="calculator-toggle">
+
+    <i class="fa-solid fa-calculator"></i>
+
+</button>
+
+
+<!--================ Calculator ================-->
+
+<div id="calculatorWindow" class="calculator-window hidden">
+
+    <div class="calculator-rgb"></div>
+
+    <div class="calculator-body">
+
+        <!-- Header -->
+
+        <div class="calculator-header">
+
+            <div class="calculator-title">
+
+                <i class="fa-solid fa-calculator"></i>
+
+                <span>الآلة الحاسبة</span>
+
+            </div>
+
+            <div class="calculator-actions">
+
+                <button id="calculatorMinimize">
+
+                    <i class="fa-solid fa-minus"></i>
+
+                </button>
+
+                <button id="calculatorClose">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Display -->
+
+        <div class="calculator-display">
+
+            <input
+
+                id="calculatorExpression"
+
+                type="text"
+
+                placeholder="0"
+
+                readonly
+
+            >
+
+            <div id="calculatorResult">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <!-- Buttons -->
+
+        <div class="calculator-buttons">
+
+            <button data-value="AC" class="action">AC</button>
+
+            <button data-value="⌫" class="action">⌫</button>
+
+            <button data-value="%" class="operator">%</button>
+
+            <button data-value="/" class="operator">÷</button>
+
+
+            <button data-value="7">7</button>
+
+            <button data-value="8">8</button>
+
+            <button data-value="9">9</button>
+
+            <button data-value="*" class="operator">×</button>
+
+
+            <button data-value="4">4</button>
+
+            <button data-value="5">5</button>
+
+            <button data-value="6">6</button>
+
+            <button data-value="-" class="operator">−</button>
+
+
+            <button data-value="1">1</button>
+
+            <button data-value="2">2</button>
+
+            <button data-value="3">3</button>
+
+            <button data-value="+" class="operator">+</button>
+
+
+            <button data-value="0" class="zero">
+
+                0
+
+            </button>
+
+            <button data-value=".">.</button>
+
+            <button data-value="√" class="operator">
+
+                √
+
+            </button>
+
+            <button data-value="=" class="equal">
+
+                =
+
+            </button>
+
+        </div>
+
+
+        <!-- Scientific -->
+
+        <div class="calculator-scientific">
+
+            <button data-value="(">(</button>
+
+            <button data-value=")">)</button>
+
+            <button data-value="^">x²</button>
+
+            <button data-value="pi">π</button>
+
+            <button data-value="sin">sin</button>
+
+            <button data-value="cos">cos</button>
+
+            <button data-value="tan">tan</button>
+
+            <button data-value="log">log</button>
+
+        </div>
+
+    </div>
+
+</div>
+ <script type="module">
+ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  doc,
+  getDoc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+
+/* ================= FIREBASE ================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyB6_HkPcbAhyZG8joikJr_kPK-6UACxldg",
+  authDomain: "plat-form-97b8d.firebaseapp.com",
+  projectId: "plat-form-97b8d",
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+/* ================= DATA ================= */
+const studentId = localStorage.getItem("studentId");
+
+let questions = [];
+let current = 0;
+let userAnswers = {};
+let examData = {};
+let examId;
+
+let minuteWarningShown = false;
+
+/* ================= STATE ================= */
+let totalSeconds = 0;
+let timerInterval;
+let allowExit = false;
+let reloadOpen = false;
+let autoSubmitted = false;
+let violationDetected = false;
+
+let questionTimer = null;
+
+let questionTimeLeft = 0;
+
+let questionRecommendedTime = 0;
+
+let questionStartTime = 0;
+
+let questionWarningShown = false;
+
+/* ================= FULLSCREEN CONTROL ================= */
+
+function lockExam() {
+  const gate = document.getElementById("startGate");
+  if (gate) gate.style.display = "flex";
+}
+
+function unlockExam() {
+  const gate = document.getElementById("startGate");
+  if (gate) gate.style.display = "none";
+}
+
+/* ================= LOAD EXAM ================= */
+async function loadExam() {
+
+  const snap = await getDocs(collection(db, "exams"));
+  const examDoc = snap.docs[0];
+
+  examData = examDoc.data();
+  examId = examDoc.id;
+
+  const attemptRef = doc(db, "students", studentId, "exams", examData.name);
+  const attemptSnap = await getDoc(attemptRef);
+
+  if (attemptSnap.exists() && attemptSnap.data().finished) {
+    showBlockedPopup("لقد قمت بامتحان هذا الاختبار من قبل ❌");
+    return;
+  }
+
+  const qSnap = await getDocs(collection(db, "exams", examId, "questions"));
+  questions = qSnap.docs.map(d => d.data());
+
+  renderQuestion();
+  renderSidebar();
+  startTimer(examData.time || 10);
+}
+
+loadExam();
+
+/* ================= FULLSCREEN START ================= */
+window.enableFullscreen = async function () {
+  try {
+    const elem = document.documentElement;
+
+    if (elem.requestFullscreen) {
+      await elem.requestFullscreen();
+    } else if (elem.webkitRequestFullscreen) {
+      await elem.webkitRequestFullscreen();
+    }
+
+    unlockExam(); // إخفاء البوابة
+  } catch (e) {
+    alert("المتصفح منع وضع ملء الشاشة");
+    console.log(e);
+  }
+};
+
+/* لو خرج من الفول سكرين */
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement) {
+    lockExam();
+    const warn = document.getElementById("fsWarning");
+    if (warn) warn.style.display = "block";
+  }
+});
+
+/* ================= TIMER ================= */
+function startTimer(minutes) {
+
+  totalSeconds = (minutes || 10) * 60;
+  updateTimer();
+
+  timerInterval = setInterval(() => {
+
+    totalSeconds--;
+    updateTimer();
+    timerWarning();
+
+    if (totalSeconds <= 0) {
+      clearInterval(timerInterval);
+      timeFinishedPopup();
+    }
+
+  }, 1000);
+}
+
+function updateTimer() {
+  const min = Math.floor(totalSeconds / 60);
+  const sec = totalSeconds % 60;
+
+  document.getElementById("min").innerText = String(min).padStart(2, "0");
+  document.getElementById("sec").innerText = String(sec).padStart(2, "0");
+}
+
+function timerWarning() {
+  const cards = document.querySelectorAll(".time-card");
+
+  if (totalSeconds <= 60) {
+    cards.forEach(c => c.classList.add("time-danger"));
+  } else {
+    cards.forEach(c => c.classList.remove("time-danger"));
+  }
+
+  /* تحذير آخر دقيقة */
+if (totalSeconds === 60 && !minuteWarningShown){
+
+  minuteWarningShown = true;
+
+  showLastMinuteWarning();
+}
+}
+
+/* ================= RENDER ================= */
+async function renderQuestion() {
+
+  const card = document.querySelector(".question-card");
+
+  /* خروج السؤال القديم */
+  card.classList.remove("animate-in");
+  card.classList.add("animate-out");
+
+  await new Promise(resolve => setTimeout(resolve, 250));
+
+  const q = questions[current];
+  if (!q) return;
+
+  let html = `
+
+    <div class="question-text">
+      ${q.text}
+    </div>
+
+  `;
+
+  if (q.image) {
+    html += `
+  <div class="question-image-box">
+    <img
+      src="${q.image}"
+      class="question-image"
+      onclick="openImageModal('${q.image}')"
+    >
+  </div>
+`;
+  }
+
+  card.innerHTML = html;
+
+  /* دخول السؤال الجديد */
+  card.classList.remove("animate-out");
+  card.classList.add("animate-in");
+
+  /* answers */
+  document.querySelectorAll(".answer").forEach((el, i) => {
+
+    el.classList.remove("selected");
+    el.classList.remove("show");
+
+    el.innerHTML = `
+
+      <div class="answer-letter">
+        ${["أ","ب","ج","د"][i]}
+      </div>
+
+      <div class="answer-text">
+        ${q.answers[i]}
+      </div>
+
+    `;
+
+    if (userAnswers[current] === i) {
+      el.classList.add("selected");
+    }
+
+    /* stagger animation */
+    setTimeout(() => {
+      el.classList.add("show");
+    }, i * 90);
+
+  });
+
+  renderSidebar();
+  updateProgress();
+  startQuestionTimer();
+}
+
+/* ================= SIDEBAR ================= */
+function renderSidebar() {
+
+  const list = document.querySelector(".questions-list");
+  list.innerHTML = "";
+
+  questions.forEach((_, i) => {
+
+    const item = document.createElement("div");
+    item.className = "q-item";
+
+    if (i === current) item.classList.add("current");
+    else if (userAnswers[i] !== undefined) item.classList.add("answered");
+    else item.classList.add("unanswered");
+
+    item.innerText = i + 1;
+
+    item.onclick = () => {
+      current = i;
+      renderQuestion();
+    };
+
+    list.appendChild(item);
+  });
+}
+
+/* ================= ANSWERS ================= */
+document.addEventListener("click", (e) => {
+
+    const answer = e.target.closest(".answer");
+
+    if (!answer) return;
+
+    document.querySelectorAll(".answer").forEach(a => a.classList.remove("selected"));
+
+    answer.classList.add("selected");
+
+    const index = [...answer.parentElement.children].indexOf(answer);
+
+    userAnswers[current] = index;
+
+    updateProgress();   // شريط التقدم
+
+    renderSidebar();
+
+});
+
+/* ================= NAV ================= */
+window.next = () => {
+  if (current < questions.length - 1) {
+    current++;
+    renderQuestion();
+  }
+};
+
+window.prev = () => {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+  }
+};
+
+/* ================= SUBMIT ================= */
+window.submitExam = function () {
+  let unanswered = 0;
+
+  questions.forEach((_, i) => {
+    if (userAnswers[i] === undefined) unanswered++;
+  });
+
+  const msg = unanswered
+    ? `⚠️ لديك ${unanswered} أسئلة غير مجابة`
+    : "✔️ جميع الأسئلة مجابة";
+
+  showSubmitModal(msg);
+};
+
+function showSubmitModal(msg) {
+
+  const modal = document.createElement("div");
+  modal.className = "exam-modal-overlay";
+
+  modal.innerHTML = `
+    <div class="exam-modal-box">
+      <h3>📌 تأكيد التسليم</h3>
+      <p>${msg}</p>
+
+      <button class="btn-danger" onclick="confirmSubmit()">
+        تسليم
+      </button>
+
+      <button class="btn-success" onclick="this.closest('.exam-modal-overlay').remove()">
+        إلغاء
+      </button>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+}
+
+//////////////////////////////////////////////////
+/////////////////// العقوبه
+//////////////////////////////////////////////////
+
+function showCheatingModal() {
+
+  const modal = document.createElement("div");
+  modal.className = "exam-modal-overlay";
+
+  modal.innerHTML = `
+    <div class="exam-modal-box" style="border:2px solid #ef4444">
+
+      <h3 style="color:#ef4444; animation:pulse 1s infinite;">
+        ⚠️ تم رصد سلوك غير طبيعي
+      </h3>
+
+      <p style="margin-top:10px; line-height:1.7; font-size:14px;">
+        لقد تم تنبيهك سابقًا بعدم الخروج من الامتحان أو تغيير التبويب.<br><br>
+
+        قال النبي ﷺ: <br>
+        <b>“من غشنا فليس منا”</b><br><br>
+
+        تم تجاهل التعليمات.
+      </p>
+
+      <p style="margin-top:10px; color:#fbbf24; font-weight:700;">
+        سيتم تحويلك خلال <span id="countdown">30</span> ثواني
+      </p>
+
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  let t = 30;
+
+  const interval = setInterval(() => {
+    t--;
+    const el = document.getElementById("countdown");
+    if (el) el.innerText = t;
+
+    if (t <= 0) {
+      clearInterval(interval);
+      modal.remove();
+      window.location.href =
+        `result.html?student=${studentId}&exam=${examData.name}`;
+    }
+  }, 1000);
+}
+
+/* ================= CONFIRM ================= */
+window.confirmSubmit = async function () {
+
+  let correct = 0;
+  let wrong = 0;
+  let blank = 0;
+
+  questions.forEach((q, i) => {
+    if (userAnswers[i] === undefined) blank++;
+    else if (userAnswers[i] === q.correct) correct++;
+    else wrong++;
+  });
+
+  const percent = Math.round((correct / questions.length) * 100);
+
+  await setDoc(doc(db, "students", studentId, "exams", examData.name), {
+    examName: examData.name,
+    correct,
+    wrong,
+    blank,
+    percent,
+    answers: userAnswers,
+    finished: true,
+    submitTime: Date.now()
+  });
+
+  allowExit = true;
+  clearInterval(timerInterval);
+
+  window.location.href =
+    `result.html?student=${studentId}&exam=${examData.name}`;
+};
+async function autoSubmitExam() {
+
+  if (autoSubmitted) return;
+  autoSubmitted = true;
+
+  let correct = 0;
+  let wrong = 0;
+  let blank = 0;
+
+  questions.forEach((q, i) => {
+    if (userAnswers[i] === undefined) blank++;
+    else if (userAnswers[i] === q.correct) correct++;
+    else wrong++;
+  });
+
+  const percent = Math.round((correct / questions.length) * 100);
+
+  await setDoc(doc(db, "students", studentId, "exams", examData.name), {
+    examName: examData.name,
+    correct,
+    wrong,
+    blank,
+    percent,
+    answers: userAnswers,
+    finished: true,
+    submitTime: Date.now(),
+    autoSubmitted: true
+  });
+
+  allowExit = true;
+  clearInterval(timerInterval);
+
+  // تحويل مباشر
+  window.location.href =
+    `result.html?student=${studentId}&exam=${examData.name}`;
+}
+
+/* ================= BLOCK ================= */
+function showBlockedPopup(msg) {
+
+  const modal = document.createElement("div");
+  modal.className = "exam-modal-overlay";
+
+  modal.innerHTML = `
+    <div class="exam-modal-box">
+      <h3>🚫 منع الدخول</h3>
+      <p>${msg}</p>
+
+      <button class="btn-success" onclick="window.location.href='result.html'">
+        حسناً
+      </button>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+}
+
+/* ================= BLOCK EXIT ================= */
+window.addEventListener("beforeunload", (e) => {
+  if (!allowExit) {
+    e.preventDefault();
+    e.returnValue = "";
+  }
+});
+
+/* ================= INIT LOCK ================= */
+document.addEventListener("DOMContentLoaded", () => {
+  lockExam();
+  document.addEventListener("fullscreenchange", () => {
+  const gate = document.getElementById("startGate");
+  const warn = document.getElementById("fsWarning");
+  const exitWarn = document.getElementById("exitWarning");
+
+  if (!document.fullscreenElement) {
+
+    lockExam();
+
+    if (warn) warn.style.display = "block";
+
+    // 🔥 إظهار التحذير المشع
+    if (exitWarn) exitWarn.style.display = "block";
+
+  } else {
+
+    if (warn) warn.style.display = "none";
+    if (exitWarn) exitWarn.style.display = "none";
+
+  }
+});
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") {
+    violationDetected = true;
+  }
+});
+
+
+window.addEventListener("pagehide", () => {
+  if (!allowExit) {
+    autoSubmitExam();
+  }
+});
+
+window.addEventListener("beforeunload", (e) => {
+  if (!allowExit) {
+    autoSubmitExam();
+    e.preventDefault();
+    e.returnValue = "";
+  }
+});
+window.addEventListener("focus", () => {
+  if (violationDetected) {
+    showCheatingModal();
+    violationDetected = false;
+  }
+});
+
+/* ================= TIME FINISHED ================= */
+
+function timeFinishedPopup(){
+
+  const modal = document.createElement("div");
+
+  modal.className = "timeup-overlay";
+
+  modal.innerHTML = `
+
+    <div class="timeup-box">
+
+      <div class="timeup-icon">
+        ⏰
+      </div>
+
+      <div class="timeup-title">
+        انتهى الوقت
+      </div>
+
+      <div class="timeup-text">
+        جاري تسليم النتائج وحفظ إجاباتك...
+      </div>
+
+      <div class="timeup-loader">
+        <span></span>
+      </div>
+
+    </div>
+
+  `;
+
+  document.body.appendChild(modal);
+
+  setTimeout(async () => {
+
+    await confirmSubmit();
+
+  }, 10000);
+}
+
+/* ================= LAST MINUTE WARNING ================= */
+
+function showLastMinuteWarning(){
+
+  const modal = document.createElement("div");
+
+  modal.className = "warning-overlay";
+
+  modal.innerHTML = `
+
+    <div class="warning-box">
+
+      <div class="warning-icon">
+        ⚠️
+      </div>
+
+      <div class="warning-title">
+        تنبيه هام
+      </div>
+
+      <div class="warning-text">
+        تبقى دقيقة واحدة فقط على انتهاء الامتحان
+      </div>
+
+      <button class="warning-btn">
+        حسناً
+      </button>
+
+    </div>
+
+  `;
+
+  document.body.appendChild(modal);
+
+  modal
+    .querySelector(".warning-btn")
+    .onclick = () => {
+
+      modal.style.opacity = "0";
+
+      setTimeout(() => {
+        modal.remove();
+      }, 250);
+    };
+}
+
+
+
+
+
+
+
+const modal = document.getElementById("imageModal");
+const zoomImage = document.getElementById("zoomImage");
+
+let scale = 1;
+let translateX = 0;
+let translateY = 0;
+
+function updateImageTransform(){
+    zoomImage.style.transform =
+        `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+}
+
+window.openImageModal = function(src){
+
+    modal.classList.add("active");
+
+    zoomImage.src = src;
+
+    scale = 1;
+    translateX = 0;
+    translateY = 0;
+
+    updateImageTransform();
+};
+
+document.querySelector(".close-image").onclick = () => {
+    modal.classList.remove("active");
+};
+
+modal.onclick = (e)=>{
+    if(e.target === modal){
+        modal.classList.remove("active");
+    }
+};
+modal.addEventListener("wheel",(e)=>{
+
+    e.preventDefault();
+
+    if(e.deltaY < 0){
+        scale += 0.2;
+    }else{
+        scale -= 0.2;
+    }
+
+    scale = Math.max(1, Math.min(scale, 5));
+
+    updateImageTransform();
+
+},{ passive:false });
+
+
+let startX = 0;
+let startY = 0;
+
+zoomImage.addEventListener("mousedown",(e)=>{
+
+    if(scale <= 1) return;
+
+    isDragging = true;
+
+    startX = e.clientX - translateX;
+    startY = e.clientY - translateY;
+});
+
+window.addEventListener("mousemove",(e)=>{
+
+    if(!isDragging) return;
+
+    translateX = e.clientX - startX;
+    translateY = e.clientY - startY;
+
+    updateImageTransform();
+});
+
+window.addEventListener("mouseup",()=>{
+
+    isDragging = false;
+});
+
+function updateProgress(){
+
+    const solved = Object.keys(userAnswers).length;
+
+    const percent = (solved / questions.length) * 100;
+
+    document.getElementById("examProgress").style.width = percent + "%";
+
+}
+
+function formatTime(sec){
+
+    const m = Math.floor(sec / 60);
+
+    const s = sec % 60;
+
+    return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+
+}
+
+function startQuestionTimer(){
+
+    clearInterval(questionTimer);
+
+    const unanswered =
+        questions.length - Object.keys(userAnswers).length;
+
+    const remainQuestions =
+        Math.max(unanswered,1);
+
+    questionRecommendedTime =
+Math.max(
+    Math.floor(totalSeconds / remainQuestions),
+    15
+);
+
+    questionTimeLeft =
+        questionRecommendedTime;
+
+    questionWarningShown = false;
+
+    questionStartTime = Date.now();
+
+    updateQuestionTimer();
+
+    questionTimer = setInterval(()=>{
+
+        questionTimeLeft--;
+
+        updateQuestionTimer();
+
+        if(questionTimeLeft<=0){
+
+            clearInterval(questionTimer);
+
+            showQuestionTimeoutModal();
+
+        }
+
+    },1000);
+
+}
+
+function updateQuestionTimer(){
+
+    const timer = document.getElementById("questionTimer");
+
+    if(!timer) return;
+
+    timer.textContent = formatTime(questionTimeLeft);
+
+    timer.style.color = "#00d4ff";
+    timer.classList.remove("pulse");
+
+    if(questionTimeLeft <= 30){
+        timer.style.color="#ff9800";
+    }
+
+    if(questionTimeLeft <= 10){
+        timer.style.color="#ff3b30";
+        timer.classList.add("pulse");
+    }
+
+}
+
+function showQuestionTimeoutModal(){
+
+    const modal=document.getElementById("questionTimeoutModal");
+
+    modal.classList.add("show");
+
+    document.getElementById("remainExamTime").textContent=
+    formatTime(totalSeconds);
+
+    const remain=
+    questions.length-
+    Object.keys(userAnswers).length;
+
+    document.getElementById("remainQuestions").textContent=
+    remain;
+
+}
+function closeQuestionModal(){
+
+    document
+    .getElementById("questionTimeoutModal")
+    .classList
+    .remove("show");
+
+}
+
+function startContinueTimer(){
+
+    clearInterval(questionTimer);
+
+    questionTimer=setInterval(()=>{
+
+        questionTimeLeft--;
+
+        updateQuestionTimer();
+
+        if(questionTimeLeft<=0){
+
+            clearInterval(questionTimer);
+
+            showQuestionTimeoutModal();
+
+        }
+
+    },1000);
+
+}
+
+document.getElementById("stayBtn").onclick=()=>{
+
+    closeQuestionModal();
+
+    questionTimeLeft=30;
+
+    startContinueTimer();
+
+};
+
+document.getElementById("nextBtn").onclick=()=>{
+
+    closeQuestionModal();
+
+    if(current<questions.length-1){
+
+        current++;
+
+        renderQuestion();
+
+    }
+
+};
+
+/*==================================================
+            EDUNOVA CALCULATOR V1
+==================================================*/
+
+const calculatorWindow = document.getElementById("calculatorWindow");
+const calculatorToggle = document.getElementById("calculatorToggle");
+const calculatorClose = document.getElementById("calculatorClose");
+const calculatorMinimize = document.getElementById("calculatorMinimize");
+
+const expressionInput = document.getElementById("calculatorExpression");
+const resultBox = document.getElementById("calculatorResult");
+
+let expression = "";
+
+/*================ OPEN =================*/
+
+calculatorToggle.onclick = () => {
+
+    calculatorWindow.classList.toggle("hidden");
+
+};
+
+/*================ CLOSE =================*/
+
+calculatorClose.onclick = () => {
+
+    calculatorWindow.classList.add("hidden");
+
+};
+
+/*================ MINIMIZE =================*/
+
+calculatorMinimize.onclick = () => {
+
+    const body = calculatorWindow.querySelector(".calculator-body");
+
+    body.style.display =
+        body.style.display === "none"
+        ? "block"
+        : "none";
+
+};
+
+/*================ UPDATE DISPLAY =================*/
+
+function updateCalculator(){
+
+    expressionInput.value = expression;
+
+    if(expression===""){
+
+        resultBox.textContent="0";
+
+        return;
+
+    }
+
+    try{
+
+        let exp = expression;
+
+        exp = exp.replace(/÷/g,"/");
+        exp = exp.replace(/×/g,"*");
+        exp = exp.replace(/−/g,"-");
+
+        resultBox.textContent = eval(exp);
+
+    }
+
+    catch{
+
+        resultBox.textContent="...";
+
+    }
+
+}
+
+/*================ BUTTONS =================*/
+
+document
+.querySelectorAll("[data-value]")
+.forEach(btn=>{
+
+    btn.onclick=()=>{
+
+        const value=btn.dataset.value;
+
+        switch(value){
+
+            case "AC":
+
+                expression="";
+
+                break;
+
+            case "⌫":
+
+                expression=
+                expression.slice(0,-1);
+
+                break;
+
+            case "=":
+
+                try{
+
+                    let exp=expression;
+
+                    exp=exp.replace(/÷/g,"/");
+                    exp=exp.replace(/×/g,"*");
+                    exp=exp.replace(/−/g,"-");
+
+                    expression=
+                    String(eval(exp));
+
+                }
+
+                catch{
+
+                    expression="";
+
+                }
+
+                break;
+
+            case "√":
+
+                expression+="Math.sqrt(";
+
+                break;
+
+            case "pi":
+
+                expression+="Math.PI";
+
+                break;
+
+            case "sin":
+
+                expression+="Math.sin(";
+
+                break;
+
+            case "cos":
+
+                expression+="Math.cos(";
+
+                break;
+
+            case "tan":
+
+                expression+="Math.tan(";
+
+                break;
+
+            case "log":
+
+                expression+="Math.log10(";
+
+                break;
+
+            case "^":
+
+                expression+="**2";
+
+                break;
+
+            default:
+
+                expression+=value;
+
+        }
+
+        updateCalculator();
+
+    }
+
+});
+
+/*================ KEYBOARD =================*/
+
+document.addEventListener("keydown",e=>{
+
+    if(calculatorWindow.classList.contains("hidden"))
+        return;
+
+    if(e.key==="Escape"){
+
+        calculatorWindow.classList.add("hidden");
+
+        return;
+
+    }
+
+    if(e.key==="Enter"){
+
+        e.preventDefault();
+
+        document
+        .querySelector('[data-value="="]')
+        .click();
+
+        return;
+
+    }
+
+    if(e.key==="Backspace"){
+
+        expression=
+        expression.slice(0,-1);
+
+        updateCalculator();
+
+        return;
+
+    }
+
+    const allowed="0123456789+-*/().%";
+
+    if(allowed.includes(e.key)){
+
+        expression+=e.key;
+
+        updateCalculator();
+
+    }
+
+});
+
+/*================ INIT =================*/
+
+updateCalculator();
+
+/*==================================================
+        EDUNOVA CALCULATOR V2
+==================================================*/
+
+/*========================
+        SAVE STATE
+========================*/
+
+function saveCalculatorState(){
+
+    localStorage.setItem(
+        "calculatorVisible",
+        !calculatorWindow.classList.contains("hidden")
+    );
+
+}
+
+function loadCalculatorState(){
+
+    if(localStorage.getItem("calculatorVisible")==="true"){
+
+        calculatorWindow.classList.remove("hidden");
+
+    }
+
+}
+
+calculatorToggle.addEventListener("click",saveCalculatorState);
+
+calculatorClose.addEventListener("click",saveCalculatorState);
+
+loadCalculatorState();
+
+
+/*========================
+        DRAG & DROP
+========================*/
+
+const calculatorHeader =
+document.querySelector(".calculator-header");
+
+let isDragging=false;
+
+let dragX=0;
+
+let dragY=0;
+
+calculatorHeader.addEventListener("mousedown",e=>{
+
+    isDragging=true;
+
+    dragX=e.clientX-calculatorWindow.offsetLeft;
+
+    dragY=e.clientY-calculatorWindow.offsetTop;
+
+    calculatorWindow.style.transition="none";
+
+});
+
+document.addEventListener("mousemove",e=>{
+
+    if(!isDragging) return;
+
+    calculatorWindow.style.left=
+    (e.clientX-dragX)+"px";
+
+    calculatorWindow.style.top=
+    (e.clientY-dragY)+"px";
+
+    calculatorWindow.style.bottom="auto";
+
+});
+
+document.addEventListener("mouseup",()=>{
+
+    if(!isDragging) return;
+
+    isDragging=false;
+
+    calculatorWindow.style.transition=".25s";
+
+    localStorage.setItem(
+        "calculatorLeft",
+        calculatorWindow.style.left
+    );
+
+    localStorage.setItem(
+        "calculatorTop",
+        calculatorWindow.style.top
+    );
+
+});
+
+window.addEventListener("load",()=>{
+
+    const left=
+    localStorage.getItem("calculatorLeft");
+
+    const top=
+    localStorage.getItem("calculatorTop");
+
+    if(left && top){
+
+        calculatorWindow.style.left=left;
+
+        calculatorWindow.style.top=top;
+
+        calculatorWindow.style.bottom="auto";
+
+    }
+
+});
+
+
+/*========================
+        RIPPLE EFFECT
+========================*/
+
+document
+.querySelectorAll(".calculator-buttons button,.calculator-scientific button")
+.forEach(button=>{
+
+    button.addEventListener("click",function(e){
+
+        const ripple=document.createElement("span");
+
+        ripple.className="ripple";
+
+        const rect=this.getBoundingClientRect();
+
+        ripple.style.left=
+        (e.clientX-rect.left)+"px";
+
+        ripple.style.top=
+        (e.clientY-rect.top)+"px";
+
+        this.appendChild(ripple);
+
+        setTimeout(()=>{
+
+            ripple.remove();
+
+        },600);
+
+    });
+
+});
+
+
+/*========================
+        OPEN ANIMATION
+========================*/
+
+calculatorToggle.onclick=()=>{
+
+    calculatorWindow.classList.remove("hidden");
+
+    calculatorWindow.animate([
+
+        {
+
+            opacity:0,
+
+            transform:"translateY(40px) scale(.7)"
+
+        },
+
+        {
+
+            opacity:1,
+
+            transform:"translateY(0) scale(1)"
+
+        }
+
+    ],{
+
+        duration:350,
+
+        easing:"ease"
+
+    });
+
+    saveCalculatorState();
+
+};
+
+
+/*========================
+        CLOSE ANIMATION
+========================*/
+
+calculatorClose.onclick=()=>{
+
+    calculatorWindow.animate([
+
+        {
+
+            opacity:1,
+
+            transform:"scale(1)"
+
+        },
+
+        {
+
+            opacity:0,
+
+            transform:"scale(.7)"
+
+        }
+
+    ],{
+
+        duration:250
+
+    });
+
+    setTimeout(()=>{
+
+        calculatorWindow.classList.add("hidden");
+
+        saveCalculatorState();
+
+    },230);
+
+};
+</script>
+</body>
+</html>

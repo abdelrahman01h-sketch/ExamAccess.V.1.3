@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ترحيب بالامتحان</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#050816;
+  --bg2:#0b1220;
+  --bg3:#0f172a;
+  --glass:rgba(255,255,255,0.06);
+  --stroke:rgba(255,255,255,0.08);
+  --primary:#7c3aed;
+  --accent:#06b6d4;
+  --text:#e5e7eb;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Cairo',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(-45deg,#050816,#0b1220,#0f172a,#111827);
+  background-size:400% 400%;
+  animation:bg 10s ease infinite;
+  color:var(--text);
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  position:relative;
+  overflow-x:hidden;
+}
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(124,58,237,0.15), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(6,182,212,0.12), transparent 40%);
+  pointer-events:none;
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* ===== MAIN ===== */
+.container{
+  width:950px;
+  max-width:100%;
+  animation:fade .6s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== MESSAGE (WELCOME) ===== */
+/* ===== WELCOME CARD ANIMATION ===== */
+.welcome-card{
+  background:var(--glass);
+  border:1px solid var(--stroke);
+  backdrop-filter:blur(18px);
+  padding:22px;
+  border-radius:20px;
+  text-align:center;
+  margin-bottom:18px;
+  box-shadow:0 0 30px rgba(0,0,0,0.4);
+
+  animation:welcomeIn .8s cubic-bezier(.22,1,.36,1);
+  position:relative;
+  overflow:hidden;
+}
+
+/* glow animated background */
+.welcome-card::before{
+  content:"";
+  position:absolute;
+  inset:-50%;
+  background:radial-gradient(circle,rgba(124,58,237,0.25),transparent);
+  animation:moveGlow 6s linear infinite;
+}
+
+@keyframes moveGlow{
+  0%{transform:translate(-20%,-20%)}
+  50%{transform:translate(20%,20%)}
+  100%{transform:translate(-20%,-20%)}
+}
+
+/* text */
+.welcome-card h1{
+  font-size:24px;
+  font-weight:800;
+  background:linear-gradient(45deg,var(--primary),var(--accent));
+  -webkit-background-clip:text;
+  color:transparent;
+  position:relative;
+  z-index:2;
+}
+
+.welcome-card p{
+  position:relative;
+  z-index:2;
+  opacity:.85;
+  margin-top:5px;
+}
+
+/* animation */
+@keyframes welcomeIn{
+  from{
+    opacity:0;
+    transform:translateY(-20px) scale(.95);
+    filter:blur(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    filter:blur(0);
+  }
+}
+
+/* ===== WELCOME CARD (RGB مختلف) ===== */
+.welcome-card{
+  position:relative;
+  padding:22px;
+  border-radius:20px;
+  overflow:hidden;
+  z-index:1;
+
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(18px);
+}
+
+/* بوردر RGB خاص بالترحيب */
+.welcome-card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:22px;
+
+  background:conic-gradient(
+    #ff4d4d,
+    #ffcc00,
+    #00ff88,
+    #00c3ff,
+    #a855f7,
+    #ff4d4d
+  );
+
+  animation:rotateWelcome 4s linear infinite;
+  z-index:-2;
+}
+
+/* الداخل */
+.welcome-card::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  border-radius:18px;
+
+  background:rgba(5,10,25,0.92);
+  z-index:-1;
+}
+
+/* حركة دوران */
+@keyframes rotateWelcome{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+
+/* Glow أقوى للترحيب */
+.welcome-card{
+  box-shadow:
+    0 0 15px rgba(255,77,77,0.15),
+    0 0 25px rgba(0,195,255,0.12),
+    0 0 40px rgba(168,85,247,0.1);
+}
+
+/* ===== GRID ===== */
+/* ===== GRID 3 PER ROW ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:15px;
+}
+
+.card{
+  position:relative;
+  padding:18px;
+  border-radius:18px;
+  overflow:hidden;
+
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(18px);
+
+  z-index:1;
+
+  transition:.3s;
+}
+/* ===== RGB BORDER EFFECT ===== */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:18px;
+
+  background:conic-gradient(
+    from 0deg,
+    #ff00ff,
+    #00ffff,
+    #7c3aed,
+    #06b6d4,
+    #ff00ff
+  );
+
+  animation:rotateRGB 3.5s linear infinite;
+
+  z-index:-2;
+}
+.card::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  border-radius:16px;
+
+  background:rgba(10,15,30,0.9);
+
+  z-index:-1;
+}
+@keyframes rotateRGB{
+  from{
+    transform:rotate(0deg);
+  }
+  to{
+    transform:rotate(360deg);
+  }
+}
+.card{
+  box-shadow:
+    0 0 15px rgba(255,0,255,0.15),
+    0 0 25px rgba(0,255,255,0.12),
+    0 0 40px rgba(124,58,237,0.1);
+}
+
+.card:hover{
+  transform:translateY(-6px) scale(1.02);
+  box-shadow:
+    0 0 25px rgba(255,0,255,0.25),
+    0 0 40px rgba(0,255,255,0.2),
+    0 0 70px rgba(124,58,237,0.15);
+}
+
+.card:nth-child(1){animation-delay:.1s}
+.card:nth-child(2){animation-delay:.2s}
+.card:nth-child(3){animation-delay:.3s}
+.card:nth-child(4){animation-delay:.4s}
+.card:nth-child(5){animation-delay:.5s}
+.card:nth-child(6){animation-delay:.6s}
+
+@keyframes cardIn{
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+/* ===== CARD ===== */
+.card{
+  background:var(--glass);
+  border:1px solid var(--stroke);
+  backdrop-filter:blur(18px);
+  padding:18px;
+  border-radius:18px;
+  box-shadow:0 0 30px rgba(0,0,0,0.4);
+  transition:.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-50%;
+  background:radial-gradient(circle,rgba(124,58,237,0.15),transparent);
+  transform:rotate(25deg);
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 25px rgba(124,58,237,0.25),
+             0 0 45px rgba(6,182,212,0.15);
+}
+
+.card h3{
+  font-size:14px;
+  opacity:.8;
+  margin-bottom:8px;
+}
+
+.card p{
+  font-size:18px;
+  font-weight:600;
+}
+
+/* ===== MOTIVATION FULL WIDTH ===== */
+.motivation{
+  margin-top:15px;
+  width:100%;
+}
+
+.motivation-box{
+  background:var(--glass);
+  border:1px solid var(--stroke);
+  backdrop-filter:blur(18px);
+  padding:20px;
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 0 30px rgba(0,0,0,0.4);
+  transition:.3s;
+}
+
+.motivation-box h3{
+  margin-bottom:10px;
+  font-size:14px;
+  opacity:.8;
+}
+
+.motivation-box p{
+  font-size:17px;
+  min-height:30px;
+  transition:opacity .5s ease, transform .5s ease;
+}
+
+.fade-out{
+  opacity:0;
+  transform:translateY(10px);
+}
+
+.fade-in{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ===== INFO ===== */
+.info{
+  margin-top:20px;
+  padding:20px;
+  border-radius:18px;
+  background:var(--glass);
+  border:1px solid var(--stroke);
+  line-height:1.9;
+}
+
+/* ===== BUTTON ===== */
+button{
+  width:100%;
+  margin-top:20px;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  color:white;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  transition:.3s;
+}
+
+button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 25px rgba(124,58,237,0.3);
+}
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  backdrop-filter:blur(10px);
+  z-index:9999;
+}
+
+.hidden{
+  display:none;
+}
+
+.countdown-box{
+  text-align:center;
+  color:white;
+  padding:30px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  box-shadow:0 0 30px rgba(124,58,237,0.2);
+}
+
+#countNumber{
+  font-size:60px;
+  font-weight:900;
+  margin-top:10px;
+  background:linear-gradient(45deg,#7c3aed,#06b6d4);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+/* ================= RESPONSIVE ================= */
+
+/* تابلت */
+@media (max-width: 992px){
+  .container{
+    width:100%;
+    padding:10px;
+  }
+
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+/* موبايل */
+@media (max-width: 600px){
+
+  body{
+    padding:10px;
+  }
+
+  .welcome-card h1{
+    font-size:18px;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+
+  .card{
+    padding:14px;
+    border-radius:14px;
+  }
+
+  .card h3{
+    font-size:12px;
+  }
+
+  .card p{
+    font-size:16px;
+  }
+
+  .motivation-box{
+    padding:15px;
+  }
+
+  .info{
+    padding:15px;
+    font-size:14px;
+  }
+
+  button{
+    padding:14px;
+    font-size:15px;
+  }
+
+  #countNumber{
+    font-size:45px;
+  }
+}
+
+/* موبايل صغير جداً */
+@media (max-width: 380px){
+
+  .welcome-card h1{
+    font-size:16px;
+  }
+
+  .card p{
+    font-size:15px;
+  }
+
+  .grid{
+    gap:8px;
+  }
+}
+
+@media (max-width: 992px){
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media (max-width: 600px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+}
+
+
+/* ===== RULES BOX ===== */
+
+/* ===== RULES BOX ===== */
+.rules-box{
+  margin-top:15px;
+  padding:30px;
+
+  border-radius:20px;
+
+  background:var(--glass);
+  border:1px solid var(--stroke);
+
+  backdrop-filter:blur(20px);
+
+  min-height:140px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  text-align:center;
+
+  overflow:hidden;
+
+  position:relative;
+}
+
+/* النص */
+#ruleText{
+  font-size:24px;
+  font-weight:900;
+  line-height:1.8;
+
+  color:#e5e7eb;
+
+  transition:all .6s cubic-bezier(.22,1,.36,1);
+
+  max-width:90%;
+}
+
+/* خروج */
+.rule-out{
+  opacity:0;
+  transform:translateY(30px) scale(.9);
+  filter:blur(10px);
+}
+
+/* دخول */
+.rule-in{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  filter:blur(0);
+}
+
+/* glow خفيف */
+.rules-box::before{
+  content:"";
+  position:absolute;
+  inset:-50%;
+
+  background:radial-gradient(circle,rgba(124,58,237,0.15),transparent);
+
+  animation:glowMove 6s linear infinite;
+}
+
+@keyframes glowMove{
+  0%{transform:translate(-20%,-20%)}
+  50%{transform:translate(20%,20%)}
+  100%{transform:translate(-20%,-20%)}
+}
+
+/* ===== DISABLED START BUTTON ===== */
+button:disabled{
+  background:rgba(255,255,255,0.06);
+  color:rgba(255,255,255,0.4);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  cursor:not-allowed;
+
+  box-shadow:none;
+
+  filter:grayscale(0.4);
+
+  transform:none;
+}
+
+/* الزر الطبيعي */
+#startBtn{
+  width:100%;
+  margin-top:20px;
+  padding:14px;
+
+  border:none;
+  border-radius:14px;
+
+  font-weight:800;
+  font-size:16px;
+
+  color:white;
+
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+
+  transition:.3s;
+}
+
+#startBtn:not(:disabled):hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 25px rgba(124,58,237,0.3);
+}
+
+
+/* ===== WRAPPER ===== */
+.start-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:15px;
+  margin-top:25px;
+}
+
+/* ===== CIRCLE TIMER ===== */
+.circle-timer{
+  position:relative;
+  width:90px;
+  height:90px;
+}
+
+.circle-timer svg{
+  width:90px;
+  height:90px;
+  transform:rotate(-90deg);
+}
+
+circle{
+  fill:none;
+  stroke-width:8;
+  r:36;
+  cx:45;
+  cy:45;
+}
+
+.bg{
+  stroke:rgba(255,255,255,0.08);
+}
+
+.progress{
+  stroke:url(#grad);
+  stroke:var(--accent);
+  stroke-linecap:round;
+  stroke-dasharray:226;
+  stroke-dashoffset:0;
+  transition:1s linear;
+}
+
+/* timer text */
+.timer-text{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:18px;
+  font-weight:900;
+
+  color:white;
+}
+
+/* ===== BUTTON ===== */
+.start-btn{
+  width:100%;
+  padding:14px;
+  border-radius:14px;
+
+  border:none;
+  font-weight:900;
+  font-size:16px;
+
+  transition:.4s;
+}
+
+/* locked */
+.start-btn.locked{
+  background:rgba(255,255,255,0.06);
+  color:rgba(255,255,255,0.4);
+  border:1px solid rgba(255,255,255,0.08);
+  cursor:not-allowed;
+}
+
+/* unlocked */
+.start-btn.unlocked{
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:white;
+
+  animation:unlockPop .6s ease;
+  cursor:pointer;
+  box-shadow:0 0 25px rgba(124,58,237,0.3);
+}
+
+.start-btn.unlocked:hover{
+  transform:translateY(-3px);
+}
+
+/* unlock animation */
+@keyframes unlockPop{
+  0%{transform:scale(.8);filter:blur(5px)}
+  60%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+
+/* ===== FIRE MODE (LAST 5 SECONDS) ===== */
+
+.fire-mode .circle-timer .timer-text{
+  color:#ef4444;
+  text-shadow:0 0 15px rgba(239,68,68,0.6);
+  animation:fireShake 0.4s infinite;
+}
+
+.fire-mode .progress{
+  stroke:#ef4444 !important;
+  filter:drop-shadow(0 0 6px rgba(239,68,68,0.7));
+}
+
+.fire-mode .start-btn.locked{
+  background:rgba(239,68,68,0.12);
+  border:1px solid rgba(239,68,68,0.4);
+}
+
+.fire-badge{
+  position:absolute;
+  top:-10px;
+  right:-10px;
+
+  background:#ef4444;
+  color:white;
+
+  padding:5px 10px;
+  border-radius:12px;
+
+  font-size:12px;
+  font-weight:900;
+
+  box-shadow:0 0 15px rgba(239,68,68,0.5);
+  animation:pulseFire 1s infinite;
+}
+
+@keyframes fireShake{
+  0%{transform:translate(0)}
+  25%{transform:translate(-1px,1px)}
+  50%{transform:translate(1px,-1px)}
+  75%{transform:translate(-1px,0)}
+  100%{transform:translate(0)}
+}
+
+@keyframes pulseFire{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+.card{
+  position:relative;
+  padding:18px;
+  border-radius:18px;
+  overflow:hidden;
+  z-index:1;
+
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(18px);
+}
+
+/* ===== RGB BORDER ===== */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:20px;
+  background:conic-gradient(
+    #ff00ff,
+    #00ffff,
+    #7c3aed,
+    #06b6d4,
+    #ff00ff
+  );
+
+  animation:rotateRGB 3s linear infinite;
+  z-index:-2;
+}
+
+/* الداخل (عشان يخلي البوردر ظاهر) */
+.card::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  border-radius:16px;
+  background:rgba(10,15,30,0.92);
+  z-index:-1;
+}
+
+/* الحركة */
+@keyframes rotateRGB{
+  from{
+    transform:rotate(0deg);
+  }
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+/* glow إضافي */
+.card{
+  box-shadow:
+    0 0 10px rgba(255,0,255,0.15),
+    0 0 20px rgba(0,255,255,0.1),
+    0 0 35px rgba(124,58,237,0.1);
+}
+.info{
+  position:relative;
+  margin-top:20px;
+  padding:20px;
+  border-radius:20px;
+  overflow:hidden;
+  z-index:1;
+
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(18px);
+}
+
+/* RGB border خاص بالتعليمات الخارجي */
+.info::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:22px;
+
+  background:conic-gradient(
+    #00ffcc,
+    #1e90ff,
+    #7c3aed,
+    #ff00aa,
+    #00ffcc
+  );
+
+  animation:rotateInfoOuter 5s linear infinite;
+  z-index:-2;
+}
+
+.info::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  border-radius:18px;
+
+  background:rgba(10,15,30,0.92);
+  z-index:-1;
+}
+
+@keyframes rotateInfoOuter{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+.rules-box{
+  position:relative;
+  margin-top:15px;
+  padding:30px;
+  border-radius:18px;
+  overflow:hidden;
+
+  background:rgba(255,255,255,0.03);
+  backdrop-filter:blur(20px);
+
+  min-height:140px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+/* RGB border داخلي مختلف */
+.rules-box::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:20px;
+
+  background:conic-gradient(
+    #ffcc00,
+    #ff6b6b,
+    #00f5ff,
+    #a855f7,
+    #ffcc00
+  );
+
+  animation:rotateRules 3.8s linear infinite;
+  z-index:-2;
+}
+
+.rules-box::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  border-radius:16px;
+
+  background:rgba(5,10,20,0.95);
+  z-index:-1;
+}
+
+@keyframes rotateRules{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+.motivation-box{
+  position:relative;
+  padding:22px;
+  border-radius:20px;
+  overflow:hidden;
+  text-align:center;
+
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(18px);
+
+  transition:.3s;
+  z-index:1;
+}
+
+/* RGB border ناعم تحفيزي */
+.motivation-box::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:22px;
+
+  background:conic-gradient(
+    #22c55e,
+    #06b6d4,
+    #a855f7,
+    #f59e0b,
+    #22c55e
+  );
+
+  animation:rotateMotivation 6s linear infinite;
+  z-index:-2;
+}
+
+/* الداخل */
+.motivation-box::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  border-radius:18px;
+
+  background:rgba(5,10,25,0.92);
+  z-index:-1;
+}
+
+/* حركة هادية */
+@keyframes rotateMotivation{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+
+/* Glow تحفيزي خفيف */
+.motivation-box{
+  box-shadow:
+    0 0 15px rgba(34,197,94,0.08),
+    0 0 25px rgba(168,85,247,0.08),
+    0 0 35px rgba(6,182,212,0.06);
+}
+
+/* النص */
+.motivation-box h3{
+  color:#e5e7eb;
+  font-weight:800;
+  letter-spacing:.3px;
+}
+
+.motivation-box p{
+  font-size:17px;
+  font-weight:600;
+  color:#cbd5e1;
+  transition:all .4s ease;
+}
+#motivationText{
+  font-size:18px;
+  font-weight:600;
+  line-height:2;
+  text-align:center;
+  direction:rtl;
+  color:#e5e7eb;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- ===== WELCOME TOP CARD ===== -->
+  <div class="welcome-card">
+    <h1 id="welcome">مرحباً 👋</h1>
+    <p>برجاء قرائه التعليمات ادناه للحصول عل امتحان مستقر</p>
+  </div>
+
+  <!-- ===== MAIN CARDS ===== -->
+  <div class="grid">
+
+    <div class="card">
+      <h3>📚 اسم الامتحان</h3>
+      <p id="examName">--</p>
+    </div>
+
+    <div class="card">
+      <h3>⏱ مدة الامتحان</h3>
+      <p id="examTime">--</p>
+    </div>
+
+    <div class="card">
+      <h3>❓ عدد الأسئلة</h3>
+      <p id="examQuestions">--</p>
+    </div>
+
+    <div class="card">
+      <h3>👤 الطالب</h3>
+      <p id="studentName">--</p>
+    </div>
+
+    <div class="card">
+      <h3>🔐 كود الطالب</h3>
+      <p id="studentCode">--</p>
+    </div>
+
+    <div class="card">
+      <h3>📊 الحالة</h3>
+      <p>جاهز للامتحان 🚀</p>
+    </div>
+
+  </div>
+
+  <!-- ===== MOTIVATION FULL WIDTH ===== -->
+  <div class="motivation">
+    <div class="motivation-box">
+      <h3>💡 رسالة تحفيزية</h3>
+      <p id="motivationText">
+  اطلبِ العلمَ ولا تَكسَلْ فَما أبعدَ الخيرَ عن أهلِ الكَسَلِ<br>
+  واهجُرِ النومَ وحَصِّلْهُ فَمَن يَعرِفُ المَطلوبَ يَحْقِرُ ما بَذَلَ
+</p>
+    </div>
+  </div>
+
+  <!-- ===== INFO ===== -->
+ <div class="info">
+  <h3>📌 تعليمات الامتحان</h3>
+
+  <div class="rules-box">
+    <p id="ruleText">...</p>
+  </div>
+</div>
+<div class="start-wrap">
+
+  <div class="circle-timer">
+    <svg>
+      <circle class="bg"></circle>
+      <circle class="progress" id="progressCircle"></circle>
+    </svg>
+
+    <div class="timer-text">
+      <span id="startTimer">30</span>
+    </div>
+  </div>
+
+  <button onclick="startExamCountdown()" id="startBtn" disabled class="start-btn locked">
+    🔒 مقفل
+  </button>
+
+</div>
+</div>
+
+<div id="startOverlay" class="overlay hidden">
+  <div class="countdown-box">
+    <h2>استعد للامتحان</h2>
+    <div id="countNumber">5</div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  doc,
+  getDoc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+
+/* ================= FIREBASE ================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyB6_HkPcbAhyZG8joikJr_kPK-6UACxldg",
+  authDomain: "plat-form-97b8d.firebaseapp.com",
+  projectId: "plat-form-97b8d",
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+
+
+const startBtn = document.getElementById("startBtn");
+const timerEl = document.getElementById("startTimer");
+const circle = document.getElementById("progressCircle");
+const wrapper = document.querySelector(".start-wrap");
+const fireBadge = document.getElementById("fireBadge");
+
+let timeLeft = 30;
+let total = 30;
+
+const circumference = 226;
+circle.style.strokeDasharray = circumference;
+
+startBtn.disabled = true;
+
+const interval = setInterval(() => {
+
+  timeLeft--;
+  timerEl.innerText = timeLeft;
+
+  /* progress */
+  let progress = (timeLeft / total) * circumference;
+  circle.style.strokeDashoffset = circumference - progress;
+
+  /* 🔥 FIRE MODE (آخر 5 ثواني) */
+  if(timeLeft <= 5){
+
+    wrapper.classList.add("fire-mode");
+
+    if(fireBadge){
+      fireBadge.style.display = "block";
+    }
+
+    /* صوت تنبيه خفيف */
+    const beep = new Audio("https://www.soundjay.com/buttons/sounds/beep-07.mp3");
+    beep.volume = 0.3;
+    beep.play();
+  }
+
+  /* ⛔ انتهاء الوقت */
+  if(timeLeft <= 0){
+
+    clearInterval(interval);
+
+    startBtn.disabled = false;
+    startBtn.classList.remove("locked");
+    startBtn.classList.add("unlocked");
+
+    startBtn.innerHTML = "🚀 ابدأ الامتحان";
+
+    if(fireBadge){
+      fireBadge.style.display = "none";
+    }
+
+    wrapper.classList.remove("fire-mode");
+
+    circle.style.stroke = "#22c55e";
+  }
+
+}, 1000);
+
+/* ================== حماية الدخول ================== */
+const studentId = localStorage.getItem("studentId");
+const studentName = localStorage.getItem("studentName");
+const studentCode = localStorage.getItem("studentCode");
+
+if (!studentId) {
+  window.location.href = "login.html";
+}
+
+
+const welcome = document.getElementById("welcome");
+
+function typeText(text, el){
+  let i = 0;
+  el.innerHTML = "";
+
+  const interval = setInterval(() => {
+    el.innerHTML = text.slice(0, i) + "👋";
+    i++;
+
+    if(i > text.length){
+      clearInterval(interval);
+      el.innerHTML = text + " 👋";
+    }
+  }, 80);
+}
+
+typeText(`مرحباً ${studentName || "طالبنا"} `, welcome);
+/* ================== عرض بيانات الطالب ================== */
+document.getElementById("studentName").innerText = studentName || "--";
+document.getElementById("studentCode").innerText = studentCode || "--";
+
+/* ================== بيانات الامتحان ================== */
+let examData = null;
+let examId = null;
+
+/* ================== تحميل الامتحان ================== */
+async function loadExam() {
+
+  const snap = await getDocs(collection(db, "exams"));
+
+  if (snap.empty) return;
+
+  const examDoc = snap.docs[0];
+  examData = examDoc.data();
+  examId = examDoc.id;
+
+  document.getElementById("examName").innerText = examData.name || "--";
+  document.getElementById("examTime").innerText = (examData.time || "--") + " دقيقة";
+
+  const qSnap = await getDocs(collection(db, "exams", examId, "questions"));
+  document.getElementById("examQuestions").innerText = qSnap.size;
+
+  checkIfAlreadyTaken();
+}
+
+loadExam();
+
+/* ================== منع إعادة الامتحان ================== */
+async function checkIfAlreadyTaken() {
+
+  const ref = doc(db, "students", studentId, "exams", examData.name);
+  const snap = await getDoc(ref);
+
+  if (snap.exists() && snap.data().finished === true) {
+    showPopup("لقد امتحنت من قبل");
+  }
+}
+
+/* ================== Popup بدل alert ================== */
+function showPopup(text) {
+
+  const overlay = document.createElement("div");
+
+  overlay.innerHTML = `
+    <div style="
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.75);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:9999;
+    ">
+      <div style="
+        background:#111827;
+        padding:25px;
+        border-radius:16px;
+        text-align:center;
+        width:300px;
+        color:white;
+        box-shadow:0 0 30px rgba(124,58,237,0.3);
+      ">
+        <h3 style="margin-bottom:15px;">${text}</h3>
+
+        <button id="okBtn"
+          style="
+            padding:10px 20px;
+            border:none;
+            border-radius:10px;
+            background:linear-gradient(135deg,#7c3aed,#06b6d4);
+            color:white;
+            cursor:pointer;
+            font-weight:600;
+          ">
+          حسناً
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  document.getElementById("okBtn").onclick = () => {
+    window.location.href = "result.html";
+  };
+}
+
+/* ================== بدء الامتحان ================== */
+window.startExamCountdown = function () {
+  // طلب دخول وضع ملء الشاشة
+  const elem = document.documentElement;
+  if (elem.requestFullscreen) {
+    elem.requestFullscreen().then(() => {
+      proceedToCountdown();
+    }).catch(err => {
+      alert("يجب تفعيل وضع ملء الشاشة للمتابعة!");
+    });
+  } else if (elem.webkitRequestFullscreen) { /* Safari */
+    elem.webkitRequestFullscreen();
+    proceedToCountdown();
+  } else if (elem.msRequestFullscreen) { /* IE11 */
+    elem.msRequestFullscreen();
+    proceedToCountdown();
+  }
+};
+
+function proceedToCountdown() {
+  const overlay = document.getElementById("startOverlay");
+  const count = document.getElementById("countNumber");
+
+  overlay.classList.remove("hidden");
+
+  let num = 5;
+  count.innerText = num;
+
+  const interval = setInterval(() => {
+    num--;
+    count.innerText = num;
+    if (num === 0) {
+      clearInterval(interval);
+      startExam(); // هذه الدالة تنقلك لصفحة exam.html
+    }
+  }, 1000);
+}
+
+/* ================== تسجيل المحاولة ثم الدخول ================== */
+async function startExam() {
+
+  const ref = doc(db, "students", studentId, "exams", examData.name);
+
+  await setDoc(ref, {
+    started: true,
+    finished: false,
+    startTime: Date.now()
+  }, { merge: true });
+
+  window.location.href = "exam.html";
+}
+
+
+const rules = [
+  "📖 اقرأ الأسئلة جيداً قبل الإجابة ولا تتسرع",
+  "⏱️ لديك وقت محدد يجب إدارته بحكمة",
+  "🧠 الامتحان يعتمد على الفهم وليس الحفظ فقط",
+  "💾 يتم حفظ إجاباتك تلقائياً أثناء الحل",
+  "🚫 ممنوع الخروج أو فتح تبويب آخر أثناء الامتحان",
+  "🎯 ركّز جيداً كل سؤال قد يفرق في درجتك",
+  "🔒 لا يمكنك إعادة الامتحان بعد التسليم",
+  "📊 راجع إجاباتك قبل الضغط على تسليم",
+  "✨ هدوءك وتركيزك هو سر نجاحك"
+];
+
+
+let ruleIndex = 0;
+const ruleText = document.getElementById("ruleText");
+
+function showRule(text){
+
+  ruleText.classList.remove("rule-in");
+  ruleText.classList.add("rule-out");
+
+  setTimeout(() => {
+
+    ruleText.innerHTML = text;
+
+    ruleText.classList.remove("rule-out");
+    ruleText.classList.add("rule-in");
+
+  }, 450);
+}
+
+function startRulesLoop(){
+
+  showRule(rules[0]);
+
+  setInterval(() => {
+
+    ruleIndex = (ruleIndex + 1) % rules.length;
+
+    showRule(rules[ruleIndex]);
+
+  }, 3000);
+}
+
+startRulesLoop();
+</script>
+
+</body>
+</html>
